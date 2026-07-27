@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HubSpot embed test — eStreamly FULLPAGE</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f5f5;
+    }
+
+    .hs-content-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 16px;
+    }
+
+    #estreamly_iframe_container_1783348414365 {
+      width: 100%;
+      min-height: 800px;
+    }
+
+    #estreamly_iframe_container_1783348414365 iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: 0;
+      border-radius: 10px;
+      background-color: transparent;
+    }
+
+    .meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="hs-content-wrapper">
+    <h1>HubSpot FULLPAGE embed test (QA)</h1>
+    <script
+      src="https://scripts.estreamly.com/estreamly-utils.js"
+      defer
+      onload="includeEStreamlyStyles('estreamly_iframe_container_1783348414365', 'FULLPAGE');"
+    ></script>
+    <div id="estreamly_iframe_container_1783348414365">
+      <iframe
+        loading="eager"
+        width="100%"
+        height="800"
+        id="estreamly_iframe_1783348414365"
+        name="estreamly_iframe_1783348414365"
+        src="https://www.estreamlyqa.com/channel-embed-full-page/estreamlys?isSmartView=true&amp;tip=false&amp;showLatestShows=true&amp;showUpcomingEvents=true&amp;showPreviousLive=true&amp;showChannelBanner=true&amp;font=Roboto&amp;btnColor=%23000000&amp;btntextColor=%23ffffff&amp;backColor=%23ffffff&amp;textColor=%23101010&amp;pollPanelBg=%23ffffff&amp;pollTextColor=%23101010&amp;pollBtnColor=%23000000&amp;pollBtntextColor=%23ffffff&amp;styleUpdate=true&amp;iframeElementId=estreamly_iframe_1783348414365"
+        title="eStreamly Full Page Channel Embed"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <p class="meta" id="iframe-meta">Iframe height: …</p>
+  </div>
+  <script>
+    window.addEventListener("message", (event) => {
+      if (!event.data || event.data.type !== "iframeHeightUpdate") {
+        return;
+      }
+
+      const iframe = document.getElementById("estreamly_iframe_1783348414365");
+      const meta = document.getElementById("iframe-meta");
+      if (iframe && event.data.height) {
+        iframe.style.height = event.data.height + "px";
+        meta.textContent = "Iframe height resized to " + event.data.height + "px";
+      }
+    });
+  </script>
+</body>
+</html>

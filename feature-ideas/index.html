@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eStreamly — 1000 Feature Ideas</title>
+<meta name="description" content="1000 product, platform, and growth ideas for eStreamly across Cost Containment, Scalability & Performance, Usability, and Unlocking New Sales Opportunities." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Product &amp; Growth Ideation • Live Video Commerce</span>
+    <h1>1000 Feature Ideas for eStreamly</h1>
+    <p class="lead">
+      A research-grounded catalog of large and small ideas — usability improvements, integrations, and new
+      markets — organized around four core pillars: <strong>Cost Containment</strong>,
+      <strong>Scalability &amp; Performance</strong>, <strong>Usability</strong>, and
+      <strong>Unlocking New Sales Opportunities</strong>. Built from a review of eStreamly's own stack
+      (AWS IVS, Daily.co, EKS, PostgreSQL, Shopify/BigCommerce/Magento/Salesforce/Woo, Stripe/PayPal/Nexio)
+      and the 2026 competitive landscape (Firework, Bambuser, CommentSold, Whatnot, Tolstoy, Videowise, TikTok Shop).
+    </p>
+    <div class="doclinks">
+      <a class="doclink" href="#pillars">Explore the pillars</a>
+      <a class="doclink" href="#catalog">Jump to the catalog</a>
+      <a class="doclink primary" href="revised.html">View the critiqued &amp; revised version →</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1000</div><div class="lbl">Ideas</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Core pillars</div></div>
+      <div class="stat"><div class="num">40</div><div class="lbl">Categories</div></div>
+      <div class="stat"><div class="num" id="stat-cc">—</div><div class="lbl">Cost ideas</div></div>
+      <div class="stat"><div class="num" id="stat-ns">—</div><div class="lbl">Sales ideas</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="pillars">
+  <div class="wrap">
+    <h2>The four pillars</h2>
+    <p class="sub">Every idea maps to exactly one pillar. The catalog below can be filtered by pillar, category, effort, and free-text search.</p>
+    <div class="pillars">
+      <div class="pillar-card pc-cc">
+        <h3>Cost Containment</h3>
+        <div class="pcount" id="pc-cc">—</div>
+        <p>Spend less per stream and per viewer-hour: IVS/CDN efficiency, VOD storage lifecycle, transcoding, EKS/Karpenter, database &amp; SaaS rationalization, and FinOps governance.</p>
+      </div>
+      <div class="pillar-card pc-sp">
+        <h3>Scalability &amp; Performance</h3>
+        <div class="pcount" id="pc-sp">—</div>
+        <p>Handle viral spikes and global audiences: multi-region streaming, chat fan-out, frontend/player speed, caching, async pipelines, catalog-sync throughput, and reliability.</p>
+      </div>
+      <div class="pillar-card pc-us">
+        <h3>Usability</h3>
+        <div class="pcount" id="pc-us">—</div>
+        <p>Make merchants, broadcasters, and shoppers successful faster: admin &amp; studio UX, the shoppable player, onboarding, mobile/PWA, accessibility, analytics, embeds, and content tooling.</p>
+      </div>
+      <div class="pillar-card pc-ns">
+        <h3>Unlocking New Sales</h3>
+        <div class="pcount" id="pc-ns">—</div>
+        <p>Grow revenue and TAM: AI &amp; agentic commerce, AI avatars, new monetization (auctions, subscriptions, tips), new platform integrations, new verticals/markets, and creator commerce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="controls" id="catalog">
+  <div class="wrap">
+    <div class="row">
+      <label class="search">
+        <span aria-hidden="true">🔎</span>
+        <input id="q" type="search" placeholder="Search 1000 ideas — e.g. 'IVS', 'auction', 'caption', 'TikTok', 'Karpenter'…" aria-label="Search ideas" />
+      </label>
+      <select id="effort" aria-label="Filter by effort">
+        <option value="">All effort</option>
+        <option value="S">Small effort</option>
+        <option value="M">Medium effort</option>
+        <option value="L">Large effort</option>
+      </select>
+      <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+    <div class="row row--spaced">
+      <div class="chips" id="pillarChips">
+        <span class="chip all" data-p="" data-active="true">All pillars</span>
+        <span class="chip cc" data-p="CC" data-active="false">Cost Containment</span>
+        <span class="chip sp" data-p="SP" data-active="false">Scalability &amp; Performance</span>
+        <span class="chip us" data-p="US" data-active="false">Usability</span>
+        <span class="chip ns" data-p="NS" data-active="false">New Sales</span>
+      </div>
+      <span class="result-count" id="resultCount">—</span>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div id="list"></div>
+    <div class="empty empty-hidden" id="empty">No ideas match your filters. Try clearing the search.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>How to read this:</strong> ideas are intentionally a mix of quick wins and big bets. They are <em>candidates</em>, not commitments — the companion <a href="revised.html">revised document</a> punches holes in each (cost, scalability, market) and turns the survivors into a prioritized roadmap.</p>
+    <p class="note">Catalog renders from <code>ideas-data.js</code>. Keep this file alongside <code>styles.css</code> and <code>revised.html</code>. Effort: <strong>S</strong> ≈ days, <strong>M</strong> ≈ weeks, <strong>L</strong> ≈ months / multi-team.</p>
+  </div>
+</footer>
+
+<script src="ideas-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var IDEAS = window.IDEAS || [];
+  var PILLARS = { CC: "Cost Containment", SP: "Scalability & Performance", US: "Usability", NS: "Unlocking New Sales" };
+  var PILLAR_CLASS = { CC: "cc", SP: "sp", US: "us", NS: "ns" };
+
+  var state = { q: "", pillar: "", effort: "", cat: "" };
+
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("resultCount");
+  var catSel = document.getElementById("cat");
+
+  // ----- header stats -----
+  function countBy(key, val) { return IDEAS.filter(function (i) { return i[key] === val; }).length; }
+  document.getElementById("stat-cc").textContent = countBy("p", "CC");
+  document.getElementById("stat-ns").textContent = countBy("p", "NS");
+  document.getElementById("pc-cc").textContent = countBy("p", "CC") + " ideas";
+  document.getElementById("pc-sp").textContent = countBy("p", "SP") + " ideas";
+  document.getElementById("pc-us").textContent = countBy("p", "US") + " ideas";
+  document.getElementById("pc-ns").textContent = countBy("p", "NS") + " ideas";
+
+  // ----- populate category dropdown (grouped by pillar) -----
+  var cats = [];
+  var seen = {};
+  IDEAS.forEach(function (i) {
+    var k = i.p + "||" + i.c;
+    if (!seen[k]) { seen[k] = true; cats.push({ p: i.p, c: i.c }); }
+  });
+  cats.forEach(function (c) {
+    var opt = document.createElement("option");
+    opt.value = c.p + "||" + c.c;
+    opt.textContent = PILLARS[c.p].split(" ")[0] + " · " + c.c;
+    catSel.appendChild(opt);
+  });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+
+  function matches(i) {
+    if (state.pillar && i.p !== state.pillar) return false;
+    if (state.effort && i.e !== state.effort) return false;
+    if (state.cat && (i.p + "||" + i.c) !== state.cat) return false;
+    if (state.q) {
+      var hay = (i.t + " " + i.d + " " + i.c).toLowerCase();
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var t = 0; t < terms.length; t++) { if (hay.indexOf(terms[t]) === -1) return false; }
+    }
+    return true;
+  }
+
+  function render() {
+    var filtered = IDEAS.filter(matches);
+    countEl.textContent = filtered.length + " of " + IDEAS.length + " ideas";
+    listEl.innerHTML = "";
+    emptyEl.style.display = filtered.length ? "none" : "block";
+
+    // group by pillar -> category, preserving dataset order
+    var order = [];
+    var groups = {};
+    filtered.forEach(function (i) {
+      var key = i.p + "||" + i.c;
+      if (!groups[key]) { groups[key] = []; order.push(key); }
+      groups[key].push(i);
+    });
+
+    var frag = document.createDocumentFragment();
+    order.forEach(function (key) {
+      var parts = key.split("||");
+      var p = parts[0], c = parts[1];
+      var items = groups[key];
+
+      var group = document.createElement("div");
+      group.className = "cat-group";
+
+      var head = document.createElement("div");
+      head.className = "cat-head";
+      head.innerHTML =
+        '<span class="pill-tag ' + PILLAR_CLASS[p] + '">' + esc(PILLARS[p]) + '</span>' +
+        '<h3>' + esc(c) + '</h3>' +
+        '<span class="cat-count">' + items.length + '</span>';
+      group.appendChild(head);
+
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      items.forEach(function (i) {
+        var card = document.createElement("article");
+        card.className = "card l " + PILLAR_CLASS[i.p];
+        card.innerHTML =
+          '<div class="top">' +
+            '<span class="idx">#' + esc(i.i) + '</span>' +
+            '<span class="effort ' + esc(i.e) + '" title="Effort">' + esc(i.e) + '</span>' +
+          '</div>' +
+          '<h4>' + esc(i.t) + '</h4>' +
+          '<p>' + esc(i.d) + '</p>';
+        grid.appendChild(card);
+      });
+      group.appendChild(grid);
+      frag.appendChild(group);
+    });
+    listEl.appendChild(frag);
+  }
+
+  // ----- wire controls -----
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  document.getElementById("effort").addEventListener("change", function (e) { state.effort = e.target.value; render(); });
+  catSel.addEventListener("change", function (e) { state.cat = e.target.value; render(); });
+
+  var chips = document.getElementById("pillarChips");
+  chips.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    state.pillar = chip.getAttribute("data-p");
+    Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (c) {
+      c.setAttribute("data-active", c === chip ? "true" : "false");
+    });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

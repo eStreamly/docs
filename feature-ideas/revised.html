@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eStreamly — 1000 Ideas, Critiqued &amp; Revised</title>
+<meta name="description" content="A critical review of 1000 eStreamly feature ideas — holes punched on cost, scalability, and market viability — turned into a prioritized roadmap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Critical Review • Prioritization • Roadmap</span>
+    <h1>1000 Ideas — Critiqued &amp; Revised</h1>
+    <p class="lead">
+      The companion to the <a href="index.html">idea catalog</a>. Here every idea is stress-tested through three
+      lenses — <strong>is it too expensive?</strong>, <strong>does it scale?</strong>, and
+      <strong>is there a real market?</strong> — then scored and re-prioritized. The result keeps the strong
+      ideas, reworks the risky ones, cuts the dead ends, and sequences the survivors into a Now / Next / Later roadmap.
+    </p>
+    <div class="doclinks">
+      <a class="doclink" href="#method">Methodology</a>
+      <a class="doclink" href="#holes">Holes punched</a>
+      <a class="doclink" href="#roadmap">Roadmap</a>
+      <a class="doclink primary" href="#revised">Revised catalog</a>
+      <a class="doclink" href="index.html">← Back to original 1000</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" style="color:var(--keep)" id="s-keep">—</div><div class="lbl">Keep</div></div>
+      <div class="stat"><div class="num" style="color:var(--rework)" id="s-rework">—</div><div class="lbl">Rework / de-risk</div></div>
+      <div class="stat"><div class="num" style="color:var(--cut)" id="s-cut">—</div><div class="lbl">Cut</div></div>
+      <div class="stat"><div class="num" id="s-avg">—</div><div class="lbl">Avg viability</div></div>
+      <div class="stat"><div class="num" id="s-qw">—</div><div class="lbl">Quick wins</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ METHODOLOGY ============ -->
+<section class="block" id="method">
+  <div class="wrap">
+    <h2>How the review works</h2>
+    <p class="sub">Each of the 1000 ideas was judged against three failure modes, then given a verdict and a 0–100 viability score (a blend of impact, confidence, and effort, penalized for the risks below).</p>
+    <div class="pillars">
+      <div class="pillar-card pc-cc">
+        <h3>💸 Too expensive?</h3>
+        <p>The dominant cost in this business is <strong>video delivery</strong> — IVS bills for input even with zero viewers, and output runs ≈ $0.0375 (SD) / $0.075 (HD) / $0.15 (Full-HD) per viewer-hour. Any idea that adds always-on ingest, premium renditions, or self-hosting below scale gets penalized.</p>
+      </div>
+      <div class="pillar-card pc-sp">
+        <h3>📈 Does it scale?</h3>
+        <p>Live commerce is spiky and global. Ideas that assume single-region writes, synchronous hot paths, per-record sync, or full-scale staging are flagged. Multi-region <em>writes</em> on PostgreSQL are the recurring blocker.</p>
+      </div>
+      <div class="pillar-card pc-ns">
+        <h3>🛒 Is there a market?</h3>
+        <p>Tested against the 2026 landscape. eStreamly's edge is <strong>white-label, embedded shoppable video + deep commerce integrations</strong> (Firework/Bambuser territory) — <em>not</em> a consumer destination (Whatnot/TikTok). Ideas that require two-sided marketplace mass or fight incumbents head-on are penalized.</p>
+      </div>
+      <div class="pillar-card pc-us">
+        <h3>⚖️ Verdicts</h3>
+        <p><span class="badge keep">Keep</span> sound as-is &nbsp; <span class="badge rework">Rework</span> valuable but needs de-risking or sequencing &nbsp; <span class="badge cut">Cut</span> dead end for now. Verdicts and risk notes are attached to every card in the revised catalog.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISTRIBUTION ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>What survived</h2>
+    <p class="sub">Most ideas are sound or salvageable — but risk is <strong>not</strong> evenly distributed. The "Unlocking New Sales" pillar carries the overwhelming majority of reworks and every market-driven cut, exactly as expected for net-new bets.</p>
+    <div class="distro" id="verdictDistro"></div>
+    <hr class="sep" />
+    <h3 style="margin:0 0 12px;font-size:17px;">Verdict mix by pillar</h3>
+    <div id="pillarVerdicts"></div>
+  </div>
+</section>
+
+<!-- ============ HOLES PUNCHED ============ -->
+<section class="block" id="holes">
+  <div class="wrap">
+    <h2>Holes punched — the recurring failure patterns</h2>
+    <p class="sub">Across 1000 ideas, the weak ones clustered into a handful of repeatable traps. These are the patterns the revision corrects.</p>
+
+    <div class="callout danger">
+      <h3 style="margin:0 0 8px;">1. The always-on AI paradox 💸</h3>
+      <p>AI-avatar / 24-7 showrooms are the single most market-validated <em>new</em> idea (Firework leads its category with them) — and the single biggest cost trap. IVS bills ingest even with no viewers, so a 24/7 avatar stream burns money around the clock. <strong>Revision:</strong> keep the headline capability (<code>#776</code>) but gate it behind hard spend caps + auto-pause on low engagement (<code>#791</code>), and ship the far cheaper "looped best-clips channel" (<code>#779</code>) first. Cut the speculative <em>avatar marketplace</em> (<code>#799</code>), voice-clone and digital-twin variants moved to <span class="badge rework">rework</span> pending likeness/legal + quality proof.</p>
+    </div>
+
+    <div class="callout danger">
+      <h3 style="margin:0 0 8px;">2. Don't build a destination you can't fill 🛒</h3>
+      <p>A live-shopping <em>marketplace</em> (<code>#813</code>), app marketplace (<code>#850</code>), creator directory (<code>#942</code>), and sponsored-discovery slots (<code>#888</code>) all assume consumer traffic eStreamly doesn't own. Whatnot and TikTok Shop already won that game. <strong>Revision:</strong> these move to <span class="badge rework">rework / later</span>. Double down instead on the embedded, white-label model where eStreamly already competes (Firework/Bambuser), and on syndicating into surfaces that <em>do</em> have traffic (TikTok Shop <code>#826</code>, YouTube Shopping <code>#828</code>, agentic surfaces <code>#751</code>).</p>
+    </div>
+
+    <div class="callout warn">
+      <h3 style="margin:0 0 8px;">3. Self-hosting below scale costs more, not less 💸</h3>
+      <p>Swapping managed services for self-hosted (Whisper ASR <code>#81</code>, in-house sentiment <code>#92</code>/<code>#154</code>, self-hosted log stack <code>#180</code>) only pays off above a real volume threshold; below it you pay in engineering + ops. And micro-optimizations whose savings are dwarfed by video egress (sprite atlases <code>#37</code>, codec-per-device <code>#83</code>) were trimmed. <strong>Revision:</strong> kept as <span class="badge rework">rework</span> with an explicit "only past volume X" trigger. The genuinely worthless ones (P2P VOD delivery <code>#50</code>) were <span class="badge cut">cut</span>.</p>
+    </div>
+
+    <div class="callout warn">
+      <h3 style="margin:0 0 8px;">4. "Multi-region" usually means multi-region writes 📈</h3>
+      <p>Active-active API (<code>#274</code>) and cross-region chat replication (<code>#273</code>) sound great until you hit PostgreSQL multi-region writes and consistency. <strong>Revision:</strong> reworked toward what's actually achievable now — multi-region <em>playback/CDN</em> + read replicas + standby failover (<code>#251</code>) — and deferred true active-active. Same logic trims full-scale production staging (<code>#477</code>) in favor of scaled-down + extrapolation, and streaming joins for live KPIs (<code>#445</code>).</p>
+    </div>
+
+    <div class="callout warn">
+      <h3 style="margin:0 0 8px;">5. Verticals where "checkout" isn't a checkout 🛒</h3>
+      <p>Real estate (<code>#902</code>) and automotive (<code>#903</code>) generate <em>leads/deposits</em>, not impulse sales — the core conversion loop doesn't fit without rework. Pharma (<code>#918</code>), agriculture/livestock auctions (<code>#920</code>), and OTT/Roku apps (<code>#937</code>) were <span class="badge cut">cut</span> on regulatory burden, niche logistics, and weak commerce paths. <strong>Revision:</strong> focus vertical expansion where the auction/drop/clienteling model already fits — collectibles, jewelry &amp; luxury, beauty (AR), fashion, B2B/wholesale.</p>
+    </div>
+
+    <div class="callout good">
+      <h3 style="margin:0 0 8px;">6. Table-stakes vs differentiators — know which is which ⚖️</h3>
+      <p>Many "keep" ideas (AI auto product-tagging <code>#704</code>/<code>#771</code>, social-video import <code>#705</code>, floating player <code>#680</code>, wallet/express checkout <code>#563</code>, Core-Web-Vitals-safe embeds <code>#304</code>, Klaviyo <code>#876</code>) are <strong>table-stakes</strong> the market already expects from Tolstoy/Videowise/Firework. They don't win deals, but their absence loses them. <strong>Revision:</strong> these are kept and pulled <em>earlier</em> in the roadmap as parity work, while true differentiation is reserved for cost-to-serve leadership and agentic-commerce readiness.</p>
+    </div>
+
+    <div class="callout good">
+      <h3 style="margin:0 0 8px;">7. Bet on the durable layer, not the hype protocol 🛒</h3>
+      <p>Agentic commerce is real and accelerating (Adobe: AI-referred retail traffic +393% YoY in Q1 2026, converting ~42% better), but the protocols (ACP vs UCP) are young and non-interoperable. <strong>Revision:</strong> invest in the <em>durable</em> data layer — clean structured product feeds, transcripts, and tagged video that any agent can ingest (<code>#751</code>, <code>#752</code>, <code>#849</code>, <code>#999</code>) — and treat ACP/UCP endpoints as swappable transport (<code>#753.5</code>, <code>#874</code> kept as <span class="badge rework">rework</span>). Good product data compounds; transport specs come and go.</p>
+    </div>
+
+    <div class="callout">
+      <h3 style="margin:0 0 8px;">8. Sequencing beats the list — the dependency multipliers 🔗</h3>
+      <p>A few foundational ideas unlock dozens of others, so order matters more than raw count:</p>
+      <ul class="note" style="margin:6px 0 0;line-height:1.7;">
+        <li><strong>A clips pipeline</strong> (<code>#60</code>/<code>#701</code>/<code>#702</code>) unlocks instant-clip studio, social export, highlight reels, clip analytics, archive-after-clip cost savings (~10 ideas).</li>
+        <li><strong>A unified event schema</strong> (<code>#438</code>) unlocks revenue attribution, funnels, marketing triggers, personalization, and retires the PixelTracking prototype.</li>
+        <li><strong>A payment-gateway abstraction</strong> (<code>#861</code>) unlocks provider failover, new local methods, BNPL, and agentic checkout.</li>
+        <li><strong>A per-merchant cost-to-serve model</strong> (<code>#201</code>) unlocks unit economics, free-tier governance, plan-margin validation, and anomaly alerts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUTS ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>The cut list</h2>
+    <p class="sub">Seven ideas were removed outright. They are documented here rather than deleted, so the reasoning is preserved (and revisitable if conditions change).</p>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Pillar</th><th>Idea</th><th>Why it was cut</th><th>Score</th></tr></thead>
+      <tbody id="cutTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ STRATEGIC RECOMMENDATIONS ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>Strategic read</h2>
+    <p class="sub">Where the surviving ideas point, in four sentences.</p>
+    <div class="road">
+      <div class="col"><h4>1 · Win on cost-to-serve</h4><p class="note" style="margin:8px 0 0;">The highest-confidence ROI cluster isn't a flashy feature — it's the IVS/egress levers plus a per-merchant unit-economics model. In a market where competitors compete on features, eStreamly can compete on <strong>margin</strong> and pass savings into pricing.</p></div>
+      <div class="col"><h4>2 · Reach table-stakes fast</h4><p class="note" style="margin:8px 0 0;">AI auto-tagging, social import, floating player, wallet/express checkout, CWV-safe embeds, and Klaviyo are expected. Close the gap early so eStreamly is never disqualified in a bake-off.</p></div>
+      <div class="col"><h4>3 · Differentiate where you're strong</h4><p class="note" style="margin:8px 0 0;">Lean into deep, multi-platform commerce integration + white-label embedding, and add agentic-commerce data readiness now — a cheap, durable moat while rivals chase protocols.</p></div>
+      <div class="col"><h4>4 · Be disciplined on big bets</h4><p class="note" style="margin:8px 0 0;">Pilot AI avatars with hard cost caps; don't build a consumer destination or a retail-media network until traffic/demand justify them. Protect focus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="block" id="roadmap">
+  <div class="wrap">
+    <h2>Now / Next / Later</h2>
+    <p class="sub">A pragmatic sequence derived from verdict, viability score, effort, and the dependency multipliers above. (Representative anchors shown; the full revised list is below.)</p>
+    <div class="road">
+      <div class="col" style="border-color:rgba(52,211,153,0.4);">
+        <span class="when">Now · 0–3 months</span>
+        <h4>Quick wins &amp; critical foundations</h4>
+        <ul>
+          <li>Auto-stop idle IVS channels + Daily room guards + pre-roll lobby (<code>#1</code>, <code>#12</code>, <code>#4</code>)</li>
+          <li>S3 VOD lifecycle tiering &amp; ABR ladder ceiling per plan (<code>#51</code>, <code>#26</code>)</li>
+          <li>Replace hard-coded AWS creds with IAM roles (<code>#231</code>)</li>
+          <li>Stand up the per-merchant cost-to-serve model (<code>#201</code>, <code>#202</code>)</li>
+          <li>Idempotent payment capture (<code>#460</code>) + wallet/express &amp; guest checkout (<code>#563</code>, <code>#552</code>, <code>#551</code>)</li>
+          <li>Server-side AI chat moderation to replace the bypassable word list (<code>#761</code>)</li>
+          <li>Delta sync via webhooks + reconciliation sweeps (<code>#401</code>, <code>#402</code>)</li>
+          <li>Klaviyo integration + Core-Web-Vitals-safe embeds (<code>#876</code>, <code>#304</code>)</li>
+        </ul>
+      </div>
+      <div class="col" style="border-color:rgba(56,189,248,0.4);">
+        <span class="when">Next · 3–9 months</span>
+        <h4>Parity + leverage</h4>
+        <ul>
+          <li>Clips pipeline → instant clips, social export, highlight reels (<code>#701</code>, <code>#687</code>, <code>#541</code>)</li>
+          <li>AI auto product-tagging &amp; social-video import (<code>#704</code>, <code>#705</code>)</li>
+          <li>Unified event schema → attribution &amp; funnels (<code>#438</code>, <code>#653</code>)</li>
+          <li>Payment-gateway abstraction → failover + new methods (<code>#861</code>, <code>#459</code>)</li>
+          <li>Native embedded checkout + BNPL (<code>#852</code>, <code>#853</code>)</li>
+          <li>Multi-region playback failover + chat fan-out re-architecture (<code>#251</code>, <code>#276</code>)</li>
+          <li>TikTok Shop + YouTube Shopping syndication (<code>#826</code>, <code>#828</code>)</li>
+          <li>Auctions, subscriptions &amp; tips (<code>#801</code>, <code>#805</code>, <code>#803</code>)</li>
+          <li>Mobile broadcaster / native SDK (<code>#535</code>, <code>#630</code>)</li>
+          <li>Recommendation engine + agentic-ready product feed/GEO (<code>#759</code>, <code>#751</code>, <code>#752</code>)</li>
+        </ul>
+      </div>
+      <div class="col" style="border-color:rgba(251,191,36,0.4);">
+        <span class="when">Later · 9+ months · bets</span>
+        <h4>De-risked big swings</h4>
+        <ul>
+          <li>Cost-capped AI avatar / always-on showroom pilot (<code>#779</code> → <code>#776</code>+<code>#791</code>)</li>
+          <li>Headless video-commerce API + white-label reseller program (<code>#846</code>, <code>#981</code>)</li>
+          <li>Personalization &amp; dynamic media gallery (<code>#951</code>, <code>#953</code>)</li>
+          <li>Vertical expansion: collectibles, jewelry/luxury, beauty AR, B2B wholesale (<code>#908</code>, <code>#909</code>, <code>#905</code>, <code>#901</code>)</li>
+          <li>Geographic expansion + local payment methods (<code>#924</code>, <code>#854</code>)</li>
+          <li>Retail-media enablement &amp; measurement — only if brand demand proven (<code>#878</code>, <code>#900</code>)</li>
+          <li>Agentic checkout endpoints once a protocol winner emerges (<code>#753.5</code>, <code>#874</code>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK WINS / BIG BETS ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>Quick wins &amp; big bets</h2>
+    <p class="sub">Auto-derived from the scored dataset. <strong>Quick wins</strong> = small effort, kept, viability ≥ 78. <strong>Big bets</strong> = large effort, kept, viability ≥ 76 — high upside that needs real investment.</p>
+    <div class="pillars" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
+      <div>
+        <h3 style="font-size:17px;margin:0 0 10px;color:var(--keep);">⚡ Quick wins (<span id="qwCount">—</span>)</h3>
+        <div class="grid" id="quickWins" style="grid-template-columns:1fr;"></div>
+      </div>
+      <div>
+        <h3 style="font-size:17px;margin:0 0 10px;color:var(--ns);">🎯 Big bets (<span id="bbCount">—</span>)</h3>
+        <div class="grid" id="bigBets" style="grid-template-columns:1fr;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVISED CATALOG ============ -->
+<div class="controls" id="revised">
+  <div class="wrap">
+    <div class="row">
+      <label class="search">
+        <span aria-hidden="true">🔎</span>
+        <input id="q" type="search" placeholder="Search the revised catalog…" aria-label="Search ideas" />
+      </label>
+      <select id="verdict" aria-label="Filter by verdict">
+        <option value="">All verdicts</option>
+        <option value="keep">Keep</option>
+        <option value="rework">Rework / de-risk</option>
+        <option value="cut">Cut</option>
+      </select>
+      <select id="effort" aria-label="Filter by effort">
+        <option value="">All effort</option>
+        <option value="S">Small effort</option>
+        <option value="M">Medium effort</option>
+        <option value="L">Large effort</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="score">Sort: viability (high→low)</option>
+        <option value="scoreAsc">Sort: viability (low→high)</option>
+        <option value="id">Sort: idea # </option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:10px;">
+      <div class="chips" id="pillarChips">
+        <span class="chip all" data-p="" data-active="true">All pillars</span>
+        <span class="chip cc" data-p="CC" data-active="false">Cost Containment</span>
+        <span class="chip sp" data-p="SP" data-active="false">Scalability &amp; Performance</span>
+        <span class="chip us" data-p="US" data-active="false">Usability</span>
+        <span class="chip ns" data-p="NS" data-active="false">New Sales</span>
+      </div>
+      <span class="result-count" id="resultCount">—</span>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="grid" id="list"></div>
+    <div class="empty" id="empty" style="display:none;">No ideas match your filters.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>This is a decision aid, not a backlog.</strong> Scores express relative confidence under the three lenses, not precise estimates. Re-run the conversation as conditions change — especially around agentic-commerce protocols and AI-avatar economics, which are moving fast.</p>
+    <p class="note">Renders from the same <code>ideas-data.js</code> as the catalog. Verdicts/scores/risk notes are embedded per idea.</p>
+  </div>
+</footer>
+
+<script src="ideas-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var IDEAS = window.IDEAS || [];
+  var PILLARS = { CC: "Cost Containment", SP: "Scalability & Performance", US: "Usability", NS: "Unlocking New Sales" };
+  var PCLASS = { CC: "cc", SP: "sp", US: "us", NS: "ns" };
+  var VLABEL = { keep: "Keep", rework: "Rework", cut: "Cut" };
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+  function scoreColor(s){ if(s>=75) return "var(--keep)"; if(s>=55) return "var(--rework)"; return "var(--cut)"; }
+
+  // ---- header stats ----
+  var v = {keep:0, rework:0, cut:0};
+  IDEAS.forEach(function(i){ v[i.v]++; });
+  var avg = (IDEAS.reduce(function(s,i){return s+i.s;},0)/IDEAS.length).toFixed(0);
+  document.getElementById("s-keep").textContent = v.keep;
+  document.getElementById("s-rework").textContent = v.rework;
+  document.getElementById("s-cut").textContent = v.cut;
+  document.getElementById("s-avg").textContent = avg;
+
+  var quickWins = IDEAS.filter(function(i){return i.e==="S"&&i.v==="keep"&&i.s>=78;}).sort(function(a,b){return b.s-a.s;});
+  var bigBets = IDEAS.filter(function(i){return i.e==="L"&&i.v==="keep"&&i.s>=76;}).sort(function(a,b){return b.s-a.s;});
+  document.getElementById("s-qw").textContent = quickWins.length;
+  document.getElementById("qwCount").textContent = quickWins.length;
+  document.getElementById("bbCount").textContent = bigBets.length;
+
+  // ---- verdict distribution bars ----
+  var distro = document.getElementById("verdictDistro");
+  var total = IDEAS.length;
+  [["keep","Keep", "var(--keep)"],["rework","Rework / de-risk","var(--rework)"],["cut","Cut","var(--cut)"]].forEach(function(row){
+    var n = v[row[0]]; var pct = Math.round(n/total*100);
+    var el = document.createElement("div"); el.className = "barrow";
+    el.innerHTML = '<span>'+row[1]+'</span>'+
+      '<div class="track"><div class="fill" style="width:'+Math.max(pct,3)+'%;background:'+row[2]+'">'+pct+'%</div></div>'+
+      '<span class="note" style="text-align:right;">'+n+'</span>';
+    distro.appendChild(el);
+  });
+
+  // ---- verdict mix by pillar ----
+  var pv = {}; ["CC","SP","US","NS"].forEach(function(p){pv[p]={keep:0,rework:0,cut:0,total:0};});
+  IDEAS.forEach(function(i){ pv[i.p][i.v]++; pv[i.p].total++; });
+  var pvWrap = document.getElementById("pillarVerdicts");
+  ["CC","SP","US","NS"].forEach(function(p){
+    var d = pv[p];
+    var row = document.createElement("div"); row.className = "barrow"; row.style.marginBottom = "10px";
+    var kp = Math.round(d.keep/d.total*100), rp = Math.round(d.rework/d.total*100), cp = Math.round(d.cut/d.total*100);
+    row.innerHTML =
+      '<span><span class="pill-tag '+PCLASS[p]+'" style="font-size:10px;">'+esc(PILLARS[p])+'</span></span>'+
+      '<div class="track" style="display:flex;">'+
+        '<div class="fill" style="width:'+kp+'%;background:var(--keep);">'+(kp>8?d.keep:"")+'</div>'+
+        '<div class="fill" style="width:'+rp+'%;background:var(--rework);">'+(rp>8?d.rework:"")+'</div>'+
+        '<div class="fill" style="width:'+cp+'%;background:var(--cut);">'+(cp>6?d.cut:"")+'</div>'+
+      '</div>'+
+      '<span class="note" style="text-align:right;">'+d.total+'</span>';
+    pvWrap.appendChild(row);
+  });
+
+  // ---- cut table ----
+  var cutTbody = document.getElementById("cutTable");
+  IDEAS.filter(function(i){return i.v==="cut";}).sort(function(a,b){return a.p<b.p?-1:1;}).forEach(function(i){
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td class="note">#'+esc(i.i)+'</td>'+
+      '<td><span class="pill-tag '+PCLASS[i.p]+'" style="font-size:10px;">'+esc(PILLARS[i.p])+'</span></td>'+
+      '<td><strong>'+esc(i.t)+'</strong><br><span class="note">'+esc(i.d)+'</span></td>'+
+      '<td class="note">'+esc(i.r)+'</td>'+
+      '<td class="note">'+i.s+'</td>';
+    cutTbody.appendChild(tr);
+  });
+
+  // ---- card builder (with verdict/score/risk) ----
+  function card(i){
+    var el = document.createElement("article");
+    el.className = "card l "+PCLASS[i.p];
+    el.innerHTML =
+      '<div class="top">'+
+        '<span class="idx">#'+esc(i.i)+'</span>'+
+        '<span class="note" style="font-size:11px;">'+esc(PILLARS[i.p].split(" ")[0])+' · '+esc(i.c)+'</span>'+
+        '<span class="effort '+esc(i.e)+'" title="Effort">'+esc(i.e)+'</span>'+
+      '</div>'+
+      '<h4>'+esc(i.t)+'</h4>'+
+      '<p>'+esc(i.d)+'</p>'+
+      '<div class="verdict-row">'+
+        '<span class="badge '+i.v+'">'+VLABEL[i.v]+'</span>'+
+        '<div class="score-bar"><i style="width:'+i.s+'%;background:'+scoreColor(i.s)+'"></i></div>'+
+        '<span class="score-pill">'+i.s+'</span>'+
+      '</div>'+
+      '<div class="risk"><b>Hole:</b> '+esc(i.r)+'</div>';
+    return el;
+  }
+
+  // ---- quick wins / big bets ----
+  var qwWrap = document.getElementById("quickWins");
+  quickWins.slice(0,12).forEach(function(i){ qwWrap.appendChild(card(i)); });
+  var bbWrap = document.getElementById("bigBets");
+  bigBets.slice(0,12).forEach(function(i){ bbWrap.appendChild(card(i)); });
+
+  // ---- full filterable catalog ----
+  var state = { q:"", pillar:"", verdict:"", effort:"", sort:"score" };
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("resultCount");
+
+  function matches(i){
+    if (state.pillar && i.p!==state.pillar) return false;
+    if (state.verdict && i.v!==state.verdict) return false;
+    if (state.effort && i.e!==state.effort) return false;
+    if (state.q){
+      var hay = (i.t+" "+i.d+" "+i.c+" "+i.r).toLowerCase();
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var t=0;t<terms.length;t++){ if(hay.indexOf(terms[t])===-1) return false; }
+    }
+    return true;
+  }
+  function sortFn(a,b){
+    if (state.sort==="id") return a.i-b.i;
+    if (state.sort==="scoreAsc") return a.s-b.s || a.i-b.i;
+    return b.s-a.s || a.i-b.i;
+  }
+  function render(){
+    var f = IDEAS.filter(matches).sort(sortFn);
+    countEl.textContent = f.length+" of "+IDEAS.length+" ideas";
+    listEl.innerHTML = "";
+    emptyEl.style.display = f.length?"none":"block";
+    var frag = document.createDocumentFragment();
+    f.forEach(function(i){ frag.appendChild(card(i)); });
+    listEl.appendChild(frag);
+  }
+
+  document.getElementById("q").addEventListener("input", function(e){ state.q=e.target.value; render(); });
+  document.getElementById("verdict").addEventListener("change", function(e){ state.verdict=e.target.value; render(); });
+  document.getElementById("effort").addEventListener("change", function(e){ state.effort=e.target.value; render(); });
+  document.getElementById("sort").addEventListener("change", function(e){ state.sort=e.target.value; render(); });
+  var chips = document.getElementById("pillarChips");
+  chips.addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    state.pillar = chip.getAttribute("data-p");
+    Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function(c){ c.setAttribute("data-active", c===chip?"true":"false"); });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

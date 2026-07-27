@@ -1,0 +1,56 @@
+version: "2.0.1"
+jira_fix_version: "2.0.1"
+status: rolled_back  # planning | rc | shipped | rolled_back
+
+repos:
+  core:
+    remote: eStreamly/StreamifyCoreClient
+    # release/2.0.1 blocked on GitHub by legacy refs/heads/release; use releases/2.0.1
+    release_branch: releases/2.0.1
+    rc_sha: 397c1cddbafb91284e2da392caeb82b5caf7dd3a
+    prod_sha: 6a8d2da1b513e29a8fbe7a838999e6d0a936c203  # ship tip before rollback
+  web:
+    remote: eStreamly/StreamifyWeb
+    release_branch: releases/2.0.1
+    rc_sha: 51a2a43d8bf7db25746bba465421c5e2eb9a6dd4
+    prod_sha: ef7632995b2fbacb9c38409821091384b88fd98b  # ship tip before rollback
+
+included:
+  - DEVELOPMEN-2582   # SMS controls (2626, 2627)
+  - DEVELOPMEN-2585   # Platform upgrade epic
+  - DEVELOPMEN-2661   # .NET 10
+  - DEVELOPMEN-2662   # Angular 22
+  - DEVELOPMEN-2663   # Node 22 / Lambda
+  - DEVELOPMEN-2613   # Grid formatting
+  - DEVELOPMEN-2658   # Thumbnail placeholder
+  - DEVELOPMEN-2659   # Low priority usability (fallback UX)
+  - DEVELOPMEN-2675   # Embedded-play wheel nav
+  - DEVELOPMEN-2683   # Admin upcoming redesign
+  - DEVELOPMEN-2696   # UI corrections phase 2 (2697-2705)
+  - DEVELOPMEN-2729   # Admin mobile layout
+  - DEVELOPMEN-2730   # Analytics mobile grid
+  - DEVELOPMEN-2731   # Invite email field mobile
+  - DEVELOPMEN-2739   # Carousel random VOD order
+
+excluded:
+  - DEVELOPMEN-2732   # Commerce theme → 2.1.0
+  - DEVELOPMEN-2602   # B-roll → 2.1.0
+  - DEVELOPMEN-2708   # Chat HTTP consolidation → 2.2.0
+  - DEVELOPMEN-2716   # Merchant onboarding AI
+  - DEVELOPMEN-2717   # Bulk product zip upload
+  - DEVELOPMEN-2718   # Consumer Claude MCP
+  - DEVELOPMEN-2719   # Bedrock chat cohost
+
+sql: []
+
+qa:
+  checklist: docs/qa/2.0.1-local-rc-checklist.html
+  smoke: npm run test:smoke
+  admin_mobile: npm run test:admin-mobile-layout
+
+notes:
+  - Do not merge staging to master wholesale; use targeted squash PRs per included ticket.
+  - Web 2696 QA fixes (Daily room, event images, analytics, poll save) are in scope; exclude 2708 branch.
+  - RC checklist section G verifies commerce theme (2732) does not appear.
+  - Before prod merge: complete ship-time freeze in docs/releases/2.0.1-rollback-plan.md (verify ECR known-good tags).
+  - ROLLED BACK 2026-07-26 ~19:15 ET — restored pre-2.0.1 prod. Core release-aws→4e96f958 (was 3ff3f069 hotfix / 6a8d2da1 ship). Web release→9121e3bc (was ef763299). EKS retarget + git ref force. ECS join-streamify had no services.

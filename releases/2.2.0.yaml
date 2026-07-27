@@ -1,0 +1,32 @@
+version: "2.2.0"
+jira_fix_version: "2.2.0"
+status: planning
+
+repos:
+  core:
+    remote: eStreamly/StreamifyCoreClient
+    release_branch: release/2.2.0
+    rc_sha: null
+    prod_sha: null
+  web:
+    remote: eStreamly/StreamifyWeb
+    release_branch: release/2.2.0
+    rc_sha: null
+    prod_sha: null
+
+included:
+  - DEVELOPMEN-2708   # Chat HTTP consolidation (Option C) — Web + Core
+
+excluded: []
+
+sql: []
+
+qa:
+  checklist: docs/qa/2.2.0-local-rc-checklist.html
+  doc: docs/chat-http-consolidation.md
+
+notes:
+  - Hold until 2.1.0 is in production.
+  - Feature branch: feature/DEVELOPMEN-2708-chat-main-api
+  - Routes chat HTTP through main API; removes environment.chatApi dependency.
+  - Set Jira Fix Version on DEVELOPMEN-2708 to 2.2.0.

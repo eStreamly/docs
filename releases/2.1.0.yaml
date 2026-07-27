@@ -1,0 +1,50 @@
+version: "2.1.0"
+jira_fix_version: "2.1.0"
+status: qa
+target_release: "2026-08-18"
+
+repos:
+  core:
+    remote: eStreamly/StreamifyCoreClient
+    release_branch: releases/2.1.0
+    rc_sha: 61266108c314823e3ef8c75f9dcc1cb15c750407
+    prod_sha: null
+  web:
+    remote: eStreamly/StreamifyWeb
+    release_branch: releases/2.1.0
+    rc_sha: 90d205ad3eb957af9c5d0b8351af5a6c67d8e2b5
+    prod_sha: null
+
+included:
+  - ESTREAMLY-2602   # B-roll on broadcaster
+  - ESTREAMLY-2732   # Embedded commerce theme / Pins & Aces
+  - ESTREAMLY-2757   # Swiper 11 tile/carousel parity
+  - ESTREAMLY-2736   # B-roll duration quota enforcement (rescoped from allotments)
+
+# Shipped in 2.0.1 (not a 2.1.0 deliverable):
+# - ESTREAMLY-2739   # Carousel random VOD order
+
+excluded:
+  - ESTREAMLY-2708   # Chat HTTP consolidation → 2.2.0
+
+sql:
+  # Every non-local tools/sql/*.sql on the Web release branch must appear here
+  # (validate-release-manifest.ps1 SQL gate). Seeds / local_dev_* are ignored.
+  - StreamifyWeb/tools/sql/sms_controls.sql
+  - StreamifyWeb/tools/sql/commerce_theme.sql
+  - StreamifyWeb/tools/sql/commerce_theme_multi_config.sql
+  - StreamifyWeb/tools/sql/live_broll_asset.sql
+  - StreamifyWeb/tools/sql/business_broll_allocation.sql
+  # commerce_theme_templates.sql — not in repo; skip
+  # local_pins_aces_commerce_seed.sql — local/demo seed only; ignored by gate
+
+qa:
+  checklist: docs/qa/2.1.0-local-rc-checklist.html
+  environment: https://www.estreamlyqa.com
+  deployed_at: "2026-07-27"
+  notes:
+    - remediation cut merged to releases/2.1.0 and staging (ESTREAMLY-2721 blockers) 2026-07-27
+    - staging hard-synced to releases/2.1.0 (includes 2.0.1 ship fixes 2740–2745)
+    - QA DB stg-eStreamly: applied commerce_theme(+multi_config), live_broll_asset, business_broll_allocation, sms_controls via Aurora Data API 2026-07-26; media/estreamlys → 200
+    - demo seed local_pins_aces_commerce_seed.sql not applied on QA
+

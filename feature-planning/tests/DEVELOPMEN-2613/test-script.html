@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVELOPMEN-2613 – Grid Layout Test Script</title>
+  <style>
+    :root {
+      --brand: #1a73e8;
+      --pass: #1e8e3e;
+      --fail: #d93025;
+      --pending: #f9ab00;
+      --surface: #f8f9fa;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Google Sans', Segoe UI, sans-serif; color: var(--text); background: var(--surface); }
+
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 { font-size: 22px; font-weight: 600; }
+    header .meta { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+    header .badge {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+
+    /* Summary table */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .summary-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .summary-card .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+    .summary-card.changed .value { color: var(--brand); }
+    .summary-card.files .value { color: #e67700; }
+
+    /* Change log */
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title span { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+    .change-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 32px;
+    }
+    .change-table th {
+      background: #f1f3f4;
+      padding: 12px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      text-align: left;
+    }
+    .change-table td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .change-table tr:hover td { background: #f8f9fa; }
+    code { background: #f1f3f4; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-family: 'Roboto Mono', monospace; }
+    .before-val { color: var(--fail); text-decoration: line-through; }
+    .after-val { color: var(--pass); font-weight: 600; }
+    .surface-tag {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+      margin-bottom: 2px;
+    }
+    .surface-tag.admin { background: #7b2ff7; }
+    .surface-tag.player { background: #0f9d58; }
+
+    /* Test steps */
+    .test-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .test-section-header {
+      background: #f1f3f4;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .test-section-header h3 { font-size: 15px; font-weight: 600; flex: 1; }
+    .test-section-header .status-pill {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill.pending { background: #fef3c7; color: #92400e; }
+    .status-pill.pass { background: #d1fae5; color: #065f46; }
+    .status-pill.fail { background: #fee2e2; color: #991b1b; }
+
+    .test-steps { padding: 20px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body { flex: 1; }
+    .step-body strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .step-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .step-body .url-block {
+      background: #f1f3f4;
+      border-left: 3px solid var(--brand);
+      padding: 6px 12px;
+      margin: 8px 0;
+      font-size: 12px;
+      font-family: monospace;
+      border-radius: 0 4px 4px 0;
+    }
+    .step-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .step-check input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+
+    /* Screenshot slots */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .screenshot-slot {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .screenshot-slot.before { border-color: #fbbf24; background: #fffbeb; }
+    .screenshot-slot.after  { border-color: #34d399; background: #ecfdf5; }
+    .screenshot-slot img { max-width: 100%; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .screenshot-slot .slot-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .screenshot-slot .slot-label.before { color: #92400e; }
+    .screenshot-slot .slot-label.after  { color: #065f46; }
+    .screenshot-slot .no-img { font-size: 13px; color: var(--muted); }
+    .screenshot-slot .no-img .icon { font-size: 32px; margin-bottom: 8px; }
+
+    /* Breakpoint pills */
+    .bp-list { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .bp-pill {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1.5px solid #dadce0;
+      cursor: pointer;
+      background: #fff;
+    }
+    .bp-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    /* Notes */
+    .what-changed {
+      background: #e8f0fe;
+      border-left: 4px solid var(--brand);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+    .what-changed strong { display: block; margin-bottom: 4px; color: var(--brand); }
+
+    /* Progress */
+    .progress-bar-wrap { background: #e8eaed; border-radius: 100px; height: 6px; margin: 16px 0; }
+    .progress-bar { background: var(--brand); height: 6px; border-radius: 100px; transition: width 0.3s; }
+
+    /* Checklist final */
+    .final-checklist { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 32px; }
+    .final-checklist h3 { margin-bottom: 16px; font-size: 16px; }
+    .check-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+    .check-row label { font-size: 14px; cursor: pointer; }
+    .check-row .owner { margin-left: auto; font-size: 12px; color: var(--muted); background: #f1f3f4; padding: 2px 8px; border-radius: 12px; }
+
+    footer { padding: 24px 32px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+
+    @media print {
+      .test-section-header { cursor: default; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="badge">DEVELOPMEN-2613</div>
+    <h1>Grid Layout &amp; Formatting – Test Script</h1>
+    <div class="meta">Feature branch: <strong>feature/DEVELOPMEN-2613</strong> &nbsp;|&nbsp; QA site: <strong>https://www.estreamlyqa.com</strong> &nbsp;|&nbsp; Prepared: June 14, 2026</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Summary cards -->
+  <div class="summary-grid">
+    <div class="summary-card changed">
+      <div class="label">SCSS Files Changed</div>
+      <div class="value">9</div>
+    </div>
+    <div class="summary-card files">
+      <div class="label">Grid Surfaces</div>
+      <div class="value">8</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Breakpoints Tested</div>
+      <div class="value">6</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Ticket</div>
+      <div class="value" style="font-size:18px;color:var(--brand)">DEVELOPMEN-2613</div>
+    </div>
+  </div>
+
+  <!-- ── CHANGE SUMMARY TABLE ── -->
+  <div class="section-title">Change Summary <span>All changes are CSS-only. No TypeScript, HTML templates, or API logic changed.</span></div>
+
+  <table class="change-table">
+    <thead>
+      <tr>
+        <th>Surface</th>
+        <th>File</th>
+        <th>Property</th>
+        <th>Before</th>
+        <th>After</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Channel Grid (Default + Gallery)</td>
+        <td><code>channel-embedded.component.scss</code></td>
+        <td>Tile size (img / .video-content)</td>
+        <td><span class="before-val">200×300px</span></td>
+        <td><span class="after-val">220×360px</span></td>
+        <td>Aligns with standard 9:16 poster ratio; matches other surfaces</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Channel Grid (Default)</td>
+        <td><code>channel-embedded.component.scss</code></td>
+        <td>.myslide gutter</td>
+        <td><span class="before-val">margin: 3px</span></td>
+        <td><span class="after-val">padding: 6px</span></td>
+        <td>Switch to padding prevents collapsing gutters; 12px total gap between tiles</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Channel Grid (Default) – mobile</td>
+        <td><code>channel-embedded.component.scss</code></td>
+        <td>Mobile tile size (≤600px)</td>
+        <td><span class="before-val">200×300px</span></td>
+        <td><span class="after-val">160×280px</span></td>
+        <td>Prevents overflow on narrow viewports</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Channel Grid (Gallery)</td>
+        <td><code>channel-embedded.component.scss</code></td>
+        <td>CSS grid gap</td>
+        <td><span class="before-val">gap: 2px / 1px mobile</span></td>
+        <td><span class="after-val">gap: 4px / 2px mobile</span></td>
+        <td>Adds visible breathing room between gallery cells</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Full-Page Embed</td>
+        <td><code>channel-embed-full-page.component.scss</code></td>
+        <td>.fpce-myslide gutter</td>
+        <td><span class="before-val">padding: 5px 5px 0 5px</span></td>
+        <td><span class="after-val">padding: 6px</span></td>
+        <td>Removes missing bottom padding; uniform 6px on all sides</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Full-Page Embed</td>
+        <td><code>channel-embed-full-page.component.scss</code></td>
+        <td>Tile size (desktop / ≤600px)</td>
+        <td><span class="before-val">250×400px / 180×300px</span></td>
+        <td><span class="after-val">220×360px / 160×280px</span></td>
+        <td>Consistent across all embed surfaces</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Watch/Recommended Grid</td>
+        <td><code>watch.component.scss</code></td>
+        <td>Tile size + padding</td>
+        <td><span class="before-val">250×400px, padding: 5px</span></td>
+        <td><span class="after-val">220×360px, padding: 6px</span></td>
+        <td>Unified tile size across all embed/watch grids</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Watch/Recommended Grid – mobile</td>
+        <td><code>watch.component.scss</code></td>
+        <td>Mobile tile + padding</td>
+        <td><span class="before-val">180×300px, padding: 1px</span></td>
+        <td><span class="after-val">160×280px, padding: 2px</span></td>
+        <td>Consistent mobile sizes across surfaces</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Carousel Embed</td>
+        <td><code>carousel-embedded.component.scss</code></td>
+        <td>swiper-slide width</td>
+        <td><span class="before-val">250px (all breakpoints)</span></td>
+        <td><span class="after-val">220px desktop / 160px ≤600px</span></td>
+        <td>Reduces fixed oversize; adds mobile breakpoint</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag">Embed</span> Upcoming Event Embed</td>
+        <td><code>upcoming-event-embed.component.scss</code></td>
+        <td>.myslide padding + img size + swiper</td>
+        <td><span class="before-val">padding: 1px, img 200×300px, no swiper rule</span></td>
+        <td><span class="after-val">padding: 6px, img 220×360px, swiper 220px/160px</span></td>
+        <td>Parity with channel embed; consistent card proportions</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag admin">Admin</span> Analytics Dashboard Tiles</td>
+        <td><code>dashboard.scss</code></td>
+        <td>.overview-card, .summary-card, .subscription-card, .prod-list margins</td>
+        <td><span class="before-val">margin: 5px</span></td>
+        <td><span class="after-val">margin: 8px</span></td>
+        <td>Increases breathing room between analytics cards</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag admin">Admin</span> Upcoming Events Grid</td>
+        <td><code>admin-new.component.scss</code></td>
+        <td>Mobile breakpoint boundary</td>
+        <td><span class="before-val">max-width: 601px / min-width: 600px (1px overlap)</span></td>
+        <td><span class="after-val">max-width: 600px / min-width: 601px (exact boundary)</span></td>
+        <td>Fixes dual-rule application at exactly 600px viewport width</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag player">Player</span> Small Embed Product Strip</td>
+        <td><code>embeded-video-player.scss</code></td>
+        <td>.embeded-products layout</td>
+        <td><span class="before-val">margin-left: 20px per item (no flex on container)</span></td>
+        <td><span class="after-val">display: flex; gap: 12px; padding: 0 10px (margin: 0)</span></td>
+        <td>Removes odd first-item indent; even spacing via flex gap</td>
+      </tr>
+      <tr>
+        <td><span class="surface-tag player">Player</span> Desktop Live Player Product Strip</td>
+        <td><code>custom-live-video-player.component.scss</code></td>
+        <td>.embeded-products layout</td>
+        <td><span class="before-val">margin-left: 20px on container + margin-right: 20px per item</span></td>
+        <td><span class="after-val">display: flex; gap: 12px; padding: 0 10px; margin: 0</span></td>
+        <td>Consistent with small embed; removes double-margin accumulation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── TEST STEPS ── -->
+  <div class="section-title">Step-by-Step Test Script <span>Run in order after branch deploy to QA</span></div>
+
+  <!-- Prerequisites -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Prerequisites</h3>
+      <span class="status-pill pending">Required First</span>
+    </div>
+    <div class="test-steps">
+      <div class="step">
+        <div class="step-num">P1</div>
+        <div class="step-body">
+          <strong>Deploy feature branch to QA</strong>
+          <p>Build and deploy <code>feature/DEVELOPMEN-2613</code> from <code>d:\estreamly\StreamifyCoreClient</code> to the QA environment.</p>
+          <div class="step-check"><input type="checkbox" id="p1"><label for="p1">QA deploy complete and accessible at https://www.estreamlyqa.com</label></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">P2</div>
+        <div class="step-body">
+          <strong>Confirm test event exists</strong>
+          <p>Verify "Grid Layout Test Event" upcoming event is visible in the <strong>estreamlys</strong> store on QA (created during setup). If it has expired, create a new upcoming event with a future date.</p>
+          <div class="step-check"><input type="checkbox" id="p2"><label for="p2">At least 1 upcoming event with a future start date exists for estreamlys store</label></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">P3</div>
+        <div class="step-body">
+          <strong>Browser setup</strong>
+          <p>Clear cache / hard refresh (Ctrl+Shift+R). Open DevTools → Toggle Device Toolbar. Have these viewports ready: 360, 600, 768, 992, 1280, 1440px wide.</p>
+          <div class="step-check"><input type="checkbox" id="p3"><label for="p3">Browser ready with device toolbar</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 1: Channel Embed Default -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 1 — Channel Embed (Default Flex Grid)</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Tile size increased from <strong>200×300 → 220×360px</strong> (9:16 aspect ratio). Gutter changed from <code>margin: 3px</code> → <code>padding: 6px</code> (eliminates gutter collapse). Mobile tiles now <strong>160×280px</strong> at ≤600px. Gallery CSS grid gap increased from 2px → 4px.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Navigate to the channel embed (default view)</strong>
+          <div class="url-block">https://www.estreamlyqa.com/embed/estreamlys</div>
+          <p>Ensure the embed loads in the default grid layout (not gallery mode).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Screenshot at each breakpoint</strong>
+          <p>Resize to each width and take a full-page screenshot. Save to <code>docs/feature-planning/tests/DEVELOPMEN-2613/after/surface1-default-{width}px.png</code></p>
+          <div class="bp-list">
+            <span class="bp-pill">360px</span>
+            <span class="bp-pill">600px</span>
+            <span class="bp-pill">768px</span>
+            <span class="bp-pill">992px</span>
+            <span class="bp-pill">1280px</span>
+            <span class="bp-pill">1440px</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s1a"><label for="s1a">Tiles are <strong>220×360px</strong> at ≥601px viewport — verify no cropping or overflow</label></div>
+          <div class="step-check"><input type="checkbox" id="s1b"><label for="s1b">Tiles are <strong>160×280px</strong> at ≤600px viewport</label></div>
+          <div class="step-check"><input type="checkbox" id="s1c"><label for="s1c">Gutters are even on all 4 sides of each tile (uniform 6px padding)</label></div>
+          <div class="step-check"><input type="checkbox" id="s1d"><label for="s1d">Last row of tiles is <strong>left-aligned</strong> (not stretched/centered due to flex layout from template)</label></div>
+          <div class="step-check"><input type="checkbox" id="s1e"><label for="s1e">No horizontal scroll bar appears at any breakpoint</label></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Switch to Gallery mode and verify</strong>
+          <p>Click the Gallery layout toggle button in the embed header.</p>
+          <div class="step-check"><input type="checkbox" id="s1f"><label for="s1f">Gallery CSS grid shows 4px gaps between cells (up from 2px)</label></div>
+          <div class="step-check"><input type="checkbox" id="s1g"><label for="s1g">Gallery cells maintain correct aspect ratio at all breakpoints</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 2: Full-Page Embed -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 2 — Full-Page Channel Embed</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Tile padding changed from <code>5px 5px 0 5px</code> → <code>6px</code> (uniform). Tile size from <strong>250×400 → 220×360px</strong> desktop; <strong>180×300 → 160×280px</strong> mobile.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Navigate to full-page embed</strong>
+          <div class="url-block">https://www.estreamlyqa.com/channel/estreamlys</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Scroll to "Previously Live" section and screenshot at breakpoints</strong>
+          <div class="bp-list">
+            <span class="bp-pill">360px</span>
+            <span class="bp-pill">600px</span>
+            <span class="bp-pill">768px</span>
+            <span class="bp-pill">1280px</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s2a"><label for="s2a">Tiles are 220×360px at desktop — no bottom gap missing under tile images</label></div>
+          <div class="step-check"><input type="checkbox" id="s2b"><label for="s2b">Tiles are 160×280px at ≤600px — fit within viewport without clipping</label></div>
+          <div class="step-check"><input type="checkbox" id="s2c"><label for="s2c">All tiles have uniform padding on all 4 sides</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 3: Watch/Recommended -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 3 — Watch Page (Recommended For You Grid)</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Tile size reduced from <strong>250×400 → 220×360px</strong>; padding from <code>5px</code> → <code>6px</code>. Mobile: <strong>180×300 → 160×280px</strong>; padding from <code>1px</code> → <code>2px</code>.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Play any video, scroll below the player to the recommended grid</strong>
+          <div class="url-block">https://www.estreamlyqa.com/watch/{any-video-id}</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s3a"><label for="s3a">Recommended grid tiles are 220×360px at desktop (smaller than before — intentional)</label></div>
+          <div class="step-check"><input type="checkbox" id="s3b"><label for="s3b">At ≤600px, tiles shrink to 160×280px and two tiles fit per row without overflow</label></div>
+          <div class="step-check"><input type="checkbox" id="s3c"><label for="s3c">Gutters are visually even (6px on all sides)</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 4: Carousel Embed -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 4 — Carousel Embed</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Swiper slide width from <strong>250px</strong> (all sizes) → <strong>220px desktop / 160px ≤600px</strong>. New mobile breakpoint rule added.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Navigate to the carousel embed widget</strong>
+          <div class="url-block">https://www.estreamlyqa.com/carousel/estreamlys</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s4a"><label for="s4a">Carousel slides are ~220px wide at desktop (5–6 visible at a time in 1280px window)</label></div>
+          <div class="step-check"><input type="checkbox" id="s4b"><label for="s4b">At ≤600px, slides are ~160px wide and swipe correctly without overflow</label></div>
+          <div class="step-check"><input type="checkbox" id="s4c"><label for="s4c">No horizontal page scroll (only carousel scroll)</label></div>
+          <div class="step-check"><input type="checkbox" id="s4d"><label for="s4d">Prev/Next arrows still functional</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 5: Upcoming Event Embed -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 5 — Upcoming Event Embed</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Tile padding from <code>1px</code> → <code>6px</code>; tile image from <strong>200×300 → 220×360px</strong>. New swiper-slide rule 220px desktop / 160px mobile.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Navigate to the upcoming event embed</strong>
+          <div class="url-block">https://www.estreamlyqa.com/upcoming/estreamlys</div>
+          <p>The "Grid Layout Test Event" upcoming event should appear here.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s5a"><label for="s5a">Event card tile is 220×360px at desktop — image fills without whitespace at edges</label></div>
+          <div class="step-check"><input type="checkbox" id="s5b"><label for="s5b">Tile padding is visually equal on all 4 sides (6px uniform)</label></div>
+          <div class="step-check"><input type="checkbox" id="s5c"><label for="s5c">At ≤600px, tile reduces to 160×280px and fits viewport width</label></div>
+          <div class="step-check"><input type="checkbox" id="s5d"><label for="s5d">Countdown timer is still visible and positioned correctly on tile</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 6: Admin Dashboard -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 6 — Admin Dashboard Analytics Tiles</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Margin on <code>.overview-card</code>, <code>.summary-card</code>, <code>.subscription-card</code>, and <code>.prod-list</code> increased from <strong>5px → 8px</strong>. Gives more breathing room between analytics cards.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Log in to admin and navigate to Dashboard</strong>
+          <div class="url-block">https://www.estreamlyqa.com/admin  →  Login: michael@estreamly.com / Arisevictorious9!</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Visual checks</strong>
+          <div class="step-check"><input type="checkbox" id="s6a"><label for="s6a">Analytics overview cards have noticeably more space between them (8px vs 5px margin)</label></div>
+          <div class="step-check"><input type="checkbox" id="s6b"><label for="s6b">Summary/subscription cards not clipped or overlapping at any breakpoint</label></div>
+          <div class="step-check"><input type="checkbox" id="s6c"><label for="s6c">Best-selling products list (.prod-list) rows have correct spacing</label></div>
+          <div class="step-check"><input type="checkbox" id="s6d"><label for="s6d">No layout reflow or broken grid at 992px (tablet) breakpoint</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 7: Admin Events -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 7 — Admin Upcoming Events</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Mobile breakpoint boundary corrected: was <code>max-width: 601px / min-width: 600px</code> (1px overlap where both applied at 600–601px) → fixed to <code>max-width: 600px / min-width: 601px</code> (exact, non-overlapping).
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Navigate to admin Events page</strong>
+          <div class="url-block">https://www.estreamlyqa.com/admin/events</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Resize browser to exactly 600px and 601px wide</strong>
+          <p>Test both boundaries to verify the correct layout switches at the right point.</p>
+          <div class="step-check"><input type="checkbox" id="s7a"><label for="s7a">At <strong>600px</strong>: mobile layout applies (.d-xs-none hidden, mat-form-field full width)</label></div>
+          <div class="step-check"><input type="checkbox" id="s7b"><label for="s7b">At <strong>601px</strong>: desktop layout applies (.d-gt-xs-none hidden, side panel visible)</label></div>
+          <div class="step-check"><input type="checkbox" id="s7c"><label for="s7c">No double-hiding or double-showing of elements at exactly 600px boundary</label></div>
+          <div class="step-check"><input type="checkbox" id="s7d"><label for="s7d">Card list renders correctly at 360px, 600px, 768px</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Surface 8: Player Product Strips -->
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 8 — Player Product Strips (Small Embed + Live Player)</h3>
+      <span class="status-pill pending">Pending Test</span>
+    </div>
+    <div class="test-steps">
+      <div class="what-changed">
+        <strong>What changed</strong>
+        Both <code>.embeded-products</code> containers now use <code>display: flex; gap: 12px; padding: 0 10px</code> instead of individual <code>margin-left/right: 20px</code> per item. This eliminates the leading indent on the first product icon and creates even spacing throughout.
+      </div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Play a video with products (small embed)</strong>
+          <div class="url-block">https://www.estreamlyqa.com/embed/estreamlys  →  click any video with products</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Visual checks – Small embed product strip</strong>
+          <div class="step-check"><input type="checkbox" id="s8a"><label for="s8a">First product icon starts with 10px padding from left edge (not 20px indent)</label></div>
+          <div class="step-check"><input type="checkbox" id="s8b"><label for="s8b">12px even gap between all product icons</label></div>
+          <div class="step-check"><input type="checkbox" id="s8c"><label for="s8c">Product icons remain clickable and show buy button on hover</label></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Play a live stream with products (desktop live player)</strong>
+          <div class="url-block">https://www.estreamlyqa.com/live/estreamlys  →  join a live with products shown</div>
+          <p>If no live stream is running, you can verify with a recorded live replay that shows the product strip.</p>
+          <div class="step-check"><input type="checkbox" id="s8d"><label for="s8d">Product strip uses flex layout — no extra left margin on container</label></div>
+          <div class="step-check"><input type="checkbox" id="s8e"><label for="s8e">12px gap between icons — consistent with small embed</label></div>
+          <div class="step-check"><input type="checkbox" id="s8f"><label for="s8f">Strip scrolls horizontally when many products, without affecting page layout</label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot comparison section -->
+  <div class="section-title">Before / After Screenshot Comparison <span>Add screenshots to docs/feature-planning/tests/DEVELOPMEN-2613/before &amp; /after and reload this page</span></div>
+
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 1 — Channel Embed Default (1280px)</h3>
+    </div>
+    <div class="test-steps">
+      <div class="screenshot-grid">
+        <div class="screenshot-slot before">
+          <div class="slot-label before">BEFORE</div>
+          <div class="no-img">
+            <div class="icon">📸</div>
+            <p>Save screenshot as:<br><code>before/surface1-default-1280px.png</code></p>
+          </div>
+        </div>
+        <div class="screenshot-slot after">
+          <div class="slot-label after">AFTER</div>
+          <div class="no-img">
+            <div class="icon">📸</div>
+            <p>Save screenshot as:<br><code>after/surface1-default-1280px.png</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 1 — Channel Embed Default (360px mobile)</h3>
+    </div>
+    <div class="test-steps">
+      <div class="screenshot-grid">
+        <div class="screenshot-slot before">
+          <div class="slot-label before">BEFORE</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>before/surface1-default-360px.png</code></p></div>
+        </div>
+        <div class="screenshot-slot after">
+          <div class="slot-label after">AFTER</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>after/surface1-default-360px.png</code></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 5 — Upcoming Event Embed (1280px)</h3>
+    </div>
+    <div class="test-steps">
+      <div class="screenshot-grid">
+        <div class="screenshot-slot before">
+          <div class="slot-label before">BEFORE</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>before/surface5-upcoming-1280px.png</code></p></div>
+        </div>
+        <div class="screenshot-slot after">
+          <div class="slot-label after">AFTER</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>after/surface5-upcoming-1280px.png</code></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-section-header">
+      <h3>Surface 6 — Admin Dashboard (1280px)</h3>
+    </div>
+    <div class="test-steps">
+      <div class="screenshot-grid">
+        <div class="screenshot-slot before">
+          <div class="slot-label before">BEFORE</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>before/surface6-admin-dashboard-1280px.png</code></p></div>
+        </div>
+        <div class="screenshot-slot after">
+          <div class="slot-label after">AFTER</div>
+          <div class="no-img"><div class="icon">📸</div><p><code>after/surface6-admin-dashboard-1280px.png</code></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final sign-off checklist -->
+  <div class="section-title">Sign-Off Checklist <span>Complete before approving commit &amp; merge</span></div>
+
+  <div class="final-checklist">
+    <h3>Reviewer sign-off</h3>
+    <div class="check-row">
+      <input type="checkbox" id="f1">
+      <label for="f1">All 8 surfaces tested at ≥3 breakpoints each with no visual regressions</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f2">
+      <label for="f2">Tile sizes consistent across channel embed, full-page, and watch surfaces (220×360px desktop)</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f3">
+      <label for="f3">Mobile tile sizes consistent at ≤600px (160×280px) across embed surfaces</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f4">
+      <label for="f4">Admin dashboard cards have improved breathing room (margin 8px, was 5px)</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f5">
+      <label for="f5">Admin events breakpoint at exactly 600/601px boundary — no layout double-firing</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f6">
+      <label for="f6">Player product strips show even 12px gap with no leading indent on first item</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f7">
+      <label for="f7">No horizontal scroll on any embed surface at any breakpoint</label>
+      <span class="owner">Michael H.</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f8">
+      <label for="f8">ReadLints shows 0 new errors (all existing warnings are pre-existing)</label>
+      <span class="owner">Developer</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="f9">
+      <label for="f9">DEVELOPMEN-2613 ticket updated with test results and approved for merge</label>
+      <span class="owner">Michael H.</span>
+    </div>
+  </div>
+
+  <!-- Files changed reference -->
+  <div class="section-title">Files Changed Reference</div>
+  <table class="change-table">
+    <thead>
+      <tr><th>File Path</th><th>Lines Changed</th><th>Type</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>src/app/channel-embed/channel-embedded.component.scss</code></td><td>6 edits</td><td>Embed Grid</td></tr>
+      <tr><td><code>src/app/watch/watch.component.scss</code></td><td>4 edits</td><td>Watch Grid</td></tr>
+      <tr><td><code>src/app/channel-embed-full-page/channel-embed-full-page.component.scss</code></td><td>4 edits</td><td>Full-Page Embed</td></tr>
+      <tr><td><code>src/app/carousel-embed/carousel-embedded.component.scss</code></td><td>1 edit + new rule</td><td>Carousel</td></tr>
+      <tr><td><code>src/app/upcoming-embed/upcoming-event-embed.component.scss</code></td><td>2 edits + new rule</td><td>Upcoming Events</td></tr>
+      <tr><td><code>src/app/admin-module/dashboard/dashboard.scss</code></td><td>4 edits</td><td>Admin Analytics</td></tr>
+      <tr><td><code>src/app/admin-module/admin/admin-new.component.scss</code></td><td>2 edits</td><td>Admin Events</td></tr>
+      <tr><td><code>src/app/small-embed/embeded-video-player/embeded-video-player.scss</code></td><td>1 edit</td><td>Player Strip</td></tr>
+      <tr><td><code>src/app/player/custom-live-comp/custom-live-video-player.component.scss</code></td><td>1 edit</td><td>Live Player Strip</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>
+  DEVELOPMEN-2613 &nbsp;|&nbsp; Branch: feature/DEVELOPMEN-2613 &nbsp;|&nbsp; No commit until sign-off &nbsp;|&nbsp; Generated: June 14, 2026
+</footer>
+
+</body>
+</html>

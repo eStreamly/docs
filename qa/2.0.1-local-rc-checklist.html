@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eStreamly 2.0.1 — Local RC Checklist</title>
+  <style>
+    @media print {
+      body { font-size: 11pt; }
+      .no-print { display: none; }
+      input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body { font-family: Segoe UI, system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #111; line-height: 1.45; }
+    h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1rem; margin-top: 1.5rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.5rem; vertical-align: top; text-align: left; }
+    th { background: #f4f4f4; }
+    td:first-child { width: 2rem; text-align: center; }
+    .out { background: #fff8e6; }
+    .notes { font-size: 0.85rem; color: #444; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; }
+    code { font-size: 0.85em; background: #f0f0f0; padding: 0.1em 0.35em; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <p class="no-print"><strong>Print:</strong> Ctrl+P → save as PDF or paper. Checkboxes print if enabled in browser.</p>
+
+  <h1>eStreamly 2.0.1 — Local RC Checklist</h1>
+  <p class="meta">
+    RC SHAs: Core <code>8ef47549</code> · Web <code>6d70c6d6</code><br />
+    Local: <code>http://localhost:4200</code> · Login <code>localadmin@estreamly.test</code> / <code>LocalDev123!</code><br />
+    Tester: _________________ · Date: _________________ · Result: PASS / FAIL
+  </p>
+
+  <h2>A — Platform smoke</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="Pages load, no white screen" /></td><td>Pages load, no white screen</td><td><code>/admin</code>, <code>/admin/videos</code>, <code>/admin/upcoming</code>, <code>/admin/analytics</code></td></tr>
+    <tr><td><input type="checkbox" aria-label="API healthy" /></td><td>API healthy</td><td>Swagger <code>https://localhost:5000/swagger</code> or <code>http://localhost:5001</code></td></tr>
+    <tr><td><input type="checkbox" aria-label="Login end-to-end" /></td><td>Login end-to-end</td><td>Home → Log In → email sign-in → lands in admin</td></tr>
+  </table>
+
+  <h2>B — SMS controls (2626 / 2627)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="SMS toggles visible" /></td><td>SMS toggles visible</td><td><code>/local-dev</code> or business config</td></tr>
+    <tr><td><input type="checkbox" aria-label="Toggles save" /></td><td>Toggles save</td><td>Disable popup / send → refresh → values persist</td></tr>
+  </table>
+
+  <h2>C — Admin upcoming (2683)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="Redesigned Create Event dialog" /></td><td>Redesigned Create Event dialog</td><td><code>/admin/upcoming</code> → Create Event</td></tr>
+    <tr><td><input type="checkbox" aria-label="Dialog scrolls on narrow width" /></td><td>Dialog scrolls on narrow width</td><td>Resize browser ~390px wide</td></tr>
+  </table>
+
+  <h2>D — Admin mobile (2729 / 2730 / 2731)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="Analytics cards don't overlap" /></td><td>Analytics cards don’t overlap</td><td><code>/admin/analytics</code> @ 390px</td></tr>
+    <tr><td><input type="checkbox" aria-label="Invite email field compact" /></td><td>Invite email field compact</td><td><code>/admin/config/user-role</code> @ 390px</td></tr>
+    <tr><td><input type="checkbox" aria-label="Create Event dialog usable" /></td><td>Create Event dialog usable</td><td><code>/admin/upcoming</code> @ 390px</td></tr>
+  </table>
+
+  <h2>E — Analytics labels (2705)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="Most Viewed Products label" /></td><td>“Most Viewed Products” label</td><td><code>/admin/analytics</code></td></tr>
+    <tr><td><input type="checkbox" aria-label="No misleading Order Completed" /></td><td>No misleading “Order Completed”</td><td>Same page</td></tr>
+  </table>
+
+  <h2>F — Thumbnails / grids (2613 / 2658)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="Placeholder on broken image" /></td><td>Placeholder on broken image</td><td>Any tile with bad thumbnail URL</td></tr>
+    <tr><td><input type="checkbox" aria-label="9:16 tile ratio where applicable" /></td><td>9:16 tile ratio where applicable</td><td><code>/LocalDev</code> store if seeded</td></tr>
+  </table>
+
+  <h2>G — 2732 must NOT appear</h2>
+  <table class="out">
+    <tr><th>✓</th><th>Check</th><th>Route / action</th></tr>
+    <tr><td><input type="checkbox" aria-label="No commerce theme UI" /></td><td>No commerce theme UI</td><td>Admin + embed surfaces</td></tr>
+    <tr><td><input type="checkbox" aria-label="No product badge / theme API UI" /></td><td>No product badge / theme API UI</td><td>Product cards in embed/admin</td></tr>
+  </table>
+
+  <h2>H — Playwright (automated local)</h2>
+  <table>
+    <tr><th>✓</th><th>Check</th><th>Command</th></tr>
+    <tr><td><input type="checkbox" aria-label="Smoke suite" /></td><td>Smoke suite</td><td><code>npm run test:smoke</code> (local env)</td></tr>
+    <tr><td><input type="checkbox" aria-label="Admin mobile layout" /></td><td>Admin mobile layout</td><td><code>npm run test:admin-mobile-layout</code></td></tr>
+  </table>
+
+  <p class="notes">
+    <strong>Local limits:</strong> No QA merchant catalog (<code>estreamlys</code>), IVS/Daily live, or full embed crawl — run those on
+    <code>https://www.estreamlyqa.com</code> after local pass.<br />
+    <strong>Restore 2734 work after:</strong> <code>git checkout feature/DEVELOPMEN-2734-estreamly-ops-dashboard</code> + <code>git stash pop</code> on Core and Web.
+  </p>
+</body>
+</html>
