@@ -15,18 +15,29 @@ repos:
     prod_sha: null
 
 included:
-  - DEVELOPMEN-2708   # Chat HTTP consolidation (Option C) — Web + Core
+  - ESTREAMLY-2708   # Chat HTTP consolidation (Option C) — Web + Core
+  - ESTREAMLY-2569   # Merchant onboarding epic (ops + Shopify Getting Started)
+  - ESTREAMLY-2571   # Audit current merchant onboarding flow
+  - ESTREAMLY-2572   # Ops runbook + ingress/RTMPS templates
+  - ESTREAMLY-2573   # Banditos (GoML) onboarding — QA
+  - ESTREAMLY-2574   # Banditos (GoML) onboarding — prod
+  - ESTREAMLY-2575   # First automation: new-merchant-ingress + validate
+  - ESTREAMLY-2716   # Shopify Getting Started hub + rule-based agent (MVP)
 
-excluded: []
+excluded:
+  - ESTREAMLY-2790   # Bedrock tool-use onboarding agent v2 — follow-on, not blocking 2.2.0
 
 sql: []
 
 qa:
   checklist: docs/qa/2.2.0-local-rc-checklist.html
-  doc: docs/chat-http-consolidation.md
+  doc: docs/ops/merchant-onboarding-runbook.md
 
 notes:
-  - Hold until 2.1.0 is in production.
-  - Feature branch: feature/DEVELOPMEN-2708-chat-main-api
-  - Routes chat HTTP through main API; removes environment.chatApi dependency.
-  - Set Jira Fix Version on DEVELOPMEN-2708 to 2.2.0.
+  - Hold cutting release/2.2.0 until 2.1.0 is in production.
+  - Chat: feature/DEVELOPMEN-2708-chat-main-api — routes chat HTTP through main API.
+  - Onboarding ops: docs under docs/ops/; ingress templates in estreamly-aws-eks/templates/; tools/new-merchant-ingress.ps1.
+  - Shopify MVP: feature/DEVELOPMEN-2716-merchant-onboarding-ai (rebase onto master before staging).
+  - Rule-based agent only in 2716; Bedrock is ESTREAMLY-2790.
+  - Re-verify sql: after 2716 rebase — add StreamifyWeb/tools/sql/*.sql if EF maps new tables.
+  - EKS Banditos shortname host + QA ingress are gitops (estreamly-aws-eks), not Core/Web release branches.
