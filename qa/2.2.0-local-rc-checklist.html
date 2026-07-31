@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2.2.0 Local RC Checklist</title>
+</head>
+<body>
+<h1>2.2.0 Local / QA RC Checklist</h1>
+<p>Covers chat HTTP consolidation (ESTREAMLY-2708) and merchant onboarding epic (ESTREAMLY-2569).</p>
+
+<h2>Chat (ESTREAMLY-2708)</h2>
+<ol>
+<li>Live chat HTTP uses main API; no dependency on <code>environment.chatApi</code> for browser calls.</li>
+<li>Chat send/receive works on local RC and QA for a live room.</li>
+<li>No console errors referencing legacy chat API host.</li>
+</ol>
+
+<h2>Ops onboarding (ESTREAMLY-2571–2575)</h2>
+<ol>
+<li>Audit doc present: <code>docs/ops/merchant-onboarding-audit.md</code>.</li>
+<li>Runbook present: <code>docs/ops/merchant-onboarding-runbook.md</code>; templates under <code>estreamly-aws-eks/templates/</code>.</li>
+<li><code>tools/new-merchant-ingress.ps1 -Shortname acme -Env qa -WhatIf</code> emits valid shortname + optional custom-domain YAML.</li>
+<li><code>tools/validate-merchant-onboarding.ps1 -Shortname banditosinc -Env qa</code> (or prod) reports host-in-git / DNS / HTTP checks.</li>
+<li>Banditos QA: <code>https://banditosinc.estreamlyqa.com</code> returns portal 200 (after gitops apply).</li>
+<li>Banditos prod: <code>https://banditosinc.estreamly.com</code> and <code>https://live.banditosinc.com</code> return 200; DomainUrl correct on embeds.</li>
+<li>GoML checklist: <code>docs/ops/banditos-goml-onboarding-checklist.md</code> signed off in ESTREAMLY-2573/2574 comments.</li>
+</ol>
+
+<h2>Shopify Getting Started (ESTREAMLY-2716)</h2>
+<ol>
+<li>Public-app Shopify merchant auto-approved (or checklist shows approved without private-app wait).</li>
+<li>After onboard, redirect lands on <code>/admin/getting-started</code>.</li>
+<li>One-click Sync all products: first batch (50) + continue; progress UI visible.</li>
+<li>First-event wizard creates upcoming event with default thumbnail and top-3 Buy interactivity.</li>
+<li>Rule-based onboarding assistant: status reply + confirm-before-mutate for sync (not Bedrock).</li>
+<li><code>POST /api/Business/ensure-daily-room/{roomName}</code> succeeds for a brand-new shortname without prior RTMP row.</li>
+<li>Funnel events fire (or stubbed) for: form completed, approved, products sync, first event, go-live, agent tool.</li>
+<li>Bedrock path (ESTREAMLY-2790) is <strong>not</strong> required for this RC.</li>
+</ol>
+
+<h2>SQL / deploy gate</h2>
+<ol>
+<li>Manifest <code>sql: []</code> unless 2716 rebase introduced EF tables — then scripts listed and applied on QA/prod.</li>
+<li>Hold prod RC cut until 2.1.0 is in production.</li>
+</ol>
+</body>
+</html>
