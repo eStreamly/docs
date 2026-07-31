@@ -16,17 +16,30 @@ repos:
     prod_sha: null
 
 included:
-  - ESTREAMLY-2602   # B-roll on broadcaster
-  - ESTREAMLY-2732   # Embedded commerce theme / Pins & Aces
-  - ESTREAMLY-2757   # Swiper 11 tile/carousel parity
-  - ESTREAMLY-2736   # B-roll duration quota enforcement (rescoped from allotments)
-  - ESTREAMLY-2700   # Embedded player UI follow-ups (checkout/cart/mobile) missed from 2.0.1→staging
-  - ESTREAMLY-2703   # Admin Live Now copy-icon alignment follow-up
-  - ESTREAMLY-2708   # Chat HTTP consolidation (Option C) — already on releases/2.1.0 + staging
-  - ESTREAMLY-2785   # Remove Watch header link (finish 2745)
-  - ESTREAMLY-2786   # Carousel fake COMING UP stubs on QA
-  - ESTREAMLY-2787   # Video Details static preview over GIF
-  - ESTREAMLY-2788   # QA unable to go live (repro)
+  # Core product features (on releases/2.1.0)
+  - ESTREAMLY-2602   # B-roll on broadcaster (epic Done)
+  - ESTREAMLY-2758   # B-roll asset library / ffmpeg (child — Done)
+  - ESTREAMLY-2759   # B-roll broadcaster panel UI (child — Done)
+  - ESTREAMLY-2760   # Remote B-roll + Daily compositor (child — Done)
+  - ESTREAMLY-2761   # Super Admin B-roll allocation (child — Done)
+  - ESTREAMLY-2762   # Local HTTPS / Google Identity (child — Done)
+  - ESTREAMLY-2732   # Embedded commerce theme / Pins & Aces (In staging)
+  - ESTREAMLY-2736   # B-roll duration quota enforcement (In staging; via 2721)
+  - ESTREAMLY-2757   # Swiper 11 tile/carousel parity (In staging)
+  - ESTREAMLY-2700   # Embedded player UI follow-ups (Done)
+  - ESTREAMLY-2703   # Admin Live Now copy-icon alignment (Done)
+  - ESTREAMLY-2708   # Chat HTTP consolidation Option C (Done)
+  - ESTREAMLY-2685   # DailyIframe destroy on re-entry (Done)
+  - ESTREAMLY-2686   # Chat Gateway 504 — superseded by 2708 (Done)
+  - ESTREAMLY-2785   # Remove Watch header link (Done)
+  - ESTREAMLY-2786   # Carousel fake COMING UP stubs (Done)
+  - ESTREAMLY-2787   # Video Details static preview (Done)
+  - ESTREAMLY-2788   # QA unable to go live repro (Done)
+  # Security / remediation on branch (QA)
+  - ESTREAMLY-2721   # Daily token proxy + authz remediation (In staging; Daily key rotation still human)
+  # Open 2.1.0 ship risks (NOT implemented yet)
+  - ESTREAMLY-2780   # CorsOriginMiddleware fails-open / prefix match (Backlog)
+  - ESTREAMLY-2782   # JWT secret identical across envs (Backlog)
 
 # Shipped in 2.0.1 (not a 2.1.0 deliverable):
 # - ESTREAMLY-2739   # Carousel random VOD order
@@ -51,8 +64,8 @@ qa:
   notes:
     - remediation cut merged to releases/2.1.0 and staging (ESTREAMLY-2721 blockers) 2026-07-27
     - staging hard-synced to releases/2.1.0 (includes 2.0.1 ship fixes 2740–2745)
-    - ESTREAMLY-2700/2703 UI follow-ups + PiP/float hotfixes merged to releases/2.1.0 and staging 2026-07-28 (feature/ESTREAMLY-2700-ui-followups-210)
-    - ESTREAMLY-2708 chat HTTP consolidation (Option C) already on releases/2.1.0 + staging; added to Sprint 1 / Fix Version 2.1.0 2026-07-31
-    - QA DB stg-eStreamly: applied commerce_theme(+multi_config), live_broll_asset, business_broll_allocation, sms_controls via Aurora Data API 2026-07-26; media/estreamlys → 200
+    - ESTREAMLY-2700/2703 UI follow-ups + PiP/float hotfixes merged to releases/2.1.0 and staging 2026-07-28
+    - ESTREAMLY-2708 chat HTTP consolidation (Option C) on releases/2.1.0 + staging; Sprint 1 / FV 2.1.0 2026-07-31
+    - Manifest reconciled 2026-07-31: b-roll children 2758–2762 + 2685/2686 closed; 2721 → In staging; open ship risks 2780/2782 remain
+    - QA DB stg-eStreamly: applied commerce_theme(+multi_config), live_broll_asset, business_broll_allocation, sms_controls via Aurora Data API 2026-07-26
     - demo seed local_pins_aces_commerce_seed.sql not applied on QA
-
