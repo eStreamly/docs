@@ -16,9 +16,10 @@
 **Always** add `{shortname}.estreamly.com` (prod) or `{shortname}.estreamlyqa.com` (QA) to the shared ingress — even if a custom domain will exist.
 
 ```powershell
-# Generate YAML (does not apply)
+# Generate YAML (does not apply). Scripts live in workspace tools/ and docs/tools/.
 .\tools\new-merchant-ingress.ps1 -Shortname acme -Env qa
 .\tools\new-merchant-ingress.ps1 -Shortname acme -Env prod -CustomHost live.acme.com
+# Or from docs repo: .\docs\tools\new-merchant-ingress.ps1 ...
 ```
 
 1. Copy shortname host rule into:
