@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>2.1.0 Local RC Checklist</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1.0 Local RC Checklist</title>
+</head>
 <body>
 <h1>2.1.0 Local / QA RC Checklist</h1>
-<p>Restarted after 2.1.0 remediation (authz, Daily key proxy, theme leak, duration quota, Swiper parity).</p>
+<p>Restarted after 2.1.0 remediation (authz, Daily key proxy, theme leak, duration quota, Swiper parity). Includes chat HTTP consolidation (ESTREAMLY-2708).</p>
 <ol>
 <li>Commerce theme: anonymous cannot write themes; merchant A cannot mutate merchant B.</li>
 <li>B-roll: upload enforces ffprobe duration; ownership required on all b-roll routes.</li>
 <li>Daily: meeting tokens mint via <code>/api/broadcaster/daily-meeting-token</code>; no key in client assets.</li>
 <li>Embeds: channel/store/carousel tiles match production layout; related-products uses init=false.</li>
 <li>Polls: AddPollAsync does not NRE when product/item/variant missing.</li>
+<li>Chat (ESTREAMLY-2708): browser chat HTTP uses main API (<code>/api/Webinar/chat*</code>); send/receive works on QA live room; no console errors to legacy <code>chatApi</code> Gateway host.</li>
 </ol>
 </body>
 </html>

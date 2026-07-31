@@ -7,7 +7,7 @@ repos:
   core:
     remote: eStreamly/StreamifyCoreClient
     release_branch: releases/2.1.0
-    rc_sha: 61266108c314823e3ef8c75f9dcc1cb15c750407
+    rc_sha: e4de1d21c00e01821e065a93d4c6d8b2e96130d5
     prod_sha: null
   web:
     remote: eStreamly/StreamifyWeb
@@ -20,12 +20,18 @@ included:
   - ESTREAMLY-2732   # Embedded commerce theme / Pins & Aces
   - ESTREAMLY-2757   # Swiper 11 tile/carousel parity
   - ESTREAMLY-2736   # B-roll duration quota enforcement (rescoped from allotments)
+  - ESTREAMLY-2700   # Embedded player UI follow-ups (checkout/cart/mobile) missed from 2.0.1→staging
+  - ESTREAMLY-2703   # Admin Live Now copy-icon alignment follow-up
+  - ESTREAMLY-2708   # Chat HTTP consolidation (Option C) — already on releases/2.1.0 + staging
+  - ESTREAMLY-2785   # Remove Watch header link (finish 2745)
+  - ESTREAMLY-2786   # Carousel fake COMING UP stubs on QA
+  - ESTREAMLY-2787   # Video Details static preview over GIF
+  - ESTREAMLY-2788   # QA unable to go live (repro)
 
 # Shipped in 2.0.1 (not a 2.1.0 deliverable):
 # - ESTREAMLY-2739   # Carousel random VOD order
 
-excluded:
-  - ESTREAMLY-2708   # Chat HTTP consolidation → 2.2.0
+excluded: []
 
 sql:
   # Every non-local tools/sql/*.sql on the Web release branch must appear here
@@ -45,6 +51,8 @@ qa:
   notes:
     - remediation cut merged to releases/2.1.0 and staging (ESTREAMLY-2721 blockers) 2026-07-27
     - staging hard-synced to releases/2.1.0 (includes 2.0.1 ship fixes 2740–2745)
+    - ESTREAMLY-2700/2703 UI follow-ups + PiP/float hotfixes merged to releases/2.1.0 and staging 2026-07-28 (feature/ESTREAMLY-2700-ui-followups-210)
+    - ESTREAMLY-2708 chat HTTP consolidation (Option C) already on releases/2.1.0 + staging; added to Sprint 1 / Fix Version 2.1.0 2026-07-31
     - QA DB stg-eStreamly: applied commerce_theme(+multi_config), live_broll_asset, business_broll_allocation, sms_controls via Aurora Data API 2026-07-26; media/estreamlys → 200
     - demo seed local_pins_aces_commerce_seed.sql not applied on QA
 

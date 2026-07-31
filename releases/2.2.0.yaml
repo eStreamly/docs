@@ -15,7 +15,6 @@ repos:
     prod_sha: null
 
 included:
-  - ESTREAMLY-2708   # Chat HTTP consolidation (Option C) — Web + Core
   - ESTREAMLY-2569   # Merchant onboarding epic (ops + Shopify Getting Started)
   - ESTREAMLY-2571   # Audit current merchant onboarding flow
   - ESTREAMLY-2572   # Ops runbook + ingress/RTMPS templates
@@ -26,6 +25,7 @@ included:
 
 excluded:
   - ESTREAMLY-2790   # Bedrock tool-use onboarding agent v2 — follow-on, not blocking 2.2.0
+  # ESTREAMLY-2708 shipped with 2.1.0 (already on releases/2.1.0 + staging)
 
 sql: []
 
@@ -35,7 +35,7 @@ qa:
 
 notes:
   - Hold cutting release/2.2.0 until 2.1.0 is in production.
-  - Chat: feature/DEVELOPMEN-2708-chat-main-api — routes chat HTTP through main API.
+  - Chat HTTP consolidation (ESTREAMLY-2708) shipped in 2.1.0 — not a 2.2.0 deliverable.
   - Onboarding ops: docs under docs/ops/; ingress templates in estreamly-aws-eks/templates/; tools/new-merchant-ingress.ps1.
   - Shopify MVP: feature/DEVELOPMEN-2716-merchant-onboarding-ai (rebase onto master before staging).
   - Rule-based agent only in 2716; Bedrock is ESTREAMLY-2790.
