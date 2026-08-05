@@ -22,6 +22,8 @@ included:
   - ESTREAMLY-2574   # Banditos (GoML) onboarding — prod
   - ESTREAMLY-2575   # First automation: new-merchant-ingress + validate
   - ESTREAMLY-2716   # Shopify Getting Started hub + rule-based agent (MVP)
+  - ESTREAMLY-2801   # Story players demo: bubble tray + vertical strip on /demo
+  - ESTREAMLY-2802   # HubSpot variable PID email embed templates
 
 excluded:
   - ESTREAMLY-2790   # Bedrock tool-use onboarding agent v2 — follow-on, not blocking 2.2.0
