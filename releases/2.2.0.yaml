@@ -73,6 +73,7 @@ qa:
     - 2026-08-11: ESTREAMLY-2802 on QA — Core staging db5f5ca6, Web staging 73da9006; appVersion 2.1.0-qa.20260811b
     - 2026-08-12: ESTREAMLY-2802 prod hotfix PRs — Core #1969 → release-aws, Web #1364 → release (variable-PID embed + email-thumbnail; no SQL)
     - 2026-08-13: ESTREAMLY-2802 admin Template-mode email preview (product picker + preview-only sample copy) merged to Core staging a673285f — no SQL; requires products with External_Product_Id + tagged video
+    - 2026-08-13: ESTREAMLY-2802 side-by-side Template preview layout (code left / preview right; stacks under ~1100px) on Core staging
     - Staging Core has 2803 HD (ideal 1280×720); 2.1.0 prod stayed 640×360 — 2.2.0 promotes HD
     - Video SEO v1 code present on staging, releases/2.1.0, release-aws, and release (not on master)
     - Video SEO deferred: 2566 publish-hook sitemap regen, 2568 merchant checklist, Angular Universal
