@@ -1,20 +1,38 @@
 version: "2.2.0"
 jira_fix_version: "2.2.0"
 status: planning
+# 2.1.0 shipped 2026-08-11. Cut releases/2.2.0 from curated tips once remaining planned items land.
 
 repos:
   core:
     remote: eStreamly/StreamifyCoreClient
-    release_branch: release/2.2.0
+    release_branch: releases/2.2.0
     rc_sha: null
     prod_sha: null
   web:
     remote: eStreamly/StreamifyWeb
-    release_branch: release/2.2.0
+    release_branch: releases/2.2.0
     rc_sha: null
     prod_sha: null
 
 included:
+  # --- Locked: on QA (and SEO v1 already on prod branches) ---
+  - ESTREAMLY-2802   # HubSpot/ESP variable-PID email embed + admin Template preview (QA)
+  - ESTREAMLY-2587   # Email + product as dynamic ID (epic; 2802 ship vehicle)
+  - ESTREAMLY-2803   # Daily/RTMP HD capture (1280×720) — on staging; promote with 2.2.0
+  - ESTREAMLY-2562   # Video SEO epic — v1 on staging + release/release-aws (see children)
+  - ESTREAMLY-2563   # SSR-style head injection (VideoSeoHeadMiddleware) — done for v1
+  - ESTREAMLY-2564   # VideoObject JSON-LD on main player routes — done for v1
+  - ESTREAMLY-2565   # Canonical URL strategy — done for v1
+  - ESTREAMLY-2567   # Open Graph video tags — done for v1
+
+  # --- Planned product (Fix Version 2.2.0) ---
+  - ESTREAMLY-2806   # Shoppable carousel v2: preview + featured product strip + stay-on-page ATC
+  - ESTREAMLY-2801   # Story players demo: bubble tray + vertical strip on /demo
+  - ESTREAMLY-2811   # Support Ops epic: merchant tickets, feature requests, monthly SLA
+  - ESTREAMLY-2812   # Support Ops Phase 1: create cases + Super Admin receive/view queue
+  - ESTREAMLY-2813   # Support Ops Phase 2: monthly SLA statistics + export
+  - ESTREAMLY-2814   # Support Ops Phase 3: feature request intake + triage board
   - ESTREAMLY-2569   # Merchant onboarding epic (ops + Shopify Getting Started)
   - ESTREAMLY-2571   # Audit current merchant onboarding flow
   - ESTREAMLY-2572   # Ops runbook + ingress/RTMPS templates
@@ -22,24 +40,46 @@ included:
   - ESTREAMLY-2574   # Banditos (GoML) onboarding — prod
   - ESTREAMLY-2575   # First automation: new-merchant-ingress + validate
   - ESTREAMLY-2716   # Shopify Getting Started hub + rule-based agent (MVP)
-  - ESTREAMLY-2801   # Story players demo: bubble tray + vertical strip on /demo
-  - ESTREAMLY-2802   # HubSpot variable PID email embed templates
+
+  # --- Carry-forward risks from 2.1.0 (not implemented) ---
+  - ESTREAMLY-2780   # CorsOriginMiddleware fails-open / prefix match
+  - ESTREAMLY-2782   # JWT secret identical across envs
+
+  # --- Prod UI hotfix (Core-only; ship as 2.1.1 patch on release-aws) ---
+  - ESTREAMLY-2807   # Admin confirm dialog Import/Invite labels (with 2809)
+  - ESTREAMLY-2809   # Safari URL-bar clips titles; follow handle + badge Instagram placement
 
 excluded:
-  - ESTREAMLY-2790   # Bedrock tool-use onboarding agent v2 — follow-on, not blocking 2.2.0
-  # ESTREAMLY-2708 shipped with 2.1.0 (already on releases/2.1.0 + staging)
+  - ESTREAMLY-2566   # Dynamic sitemap publish-hook regen — deferred remainder of 2562
+  - ESTREAMLY-2568   # Merchant dashboard SEO checklist UI — deferred
+  - ESTREAMLY-2790   # Bedrock tool-use onboarding agent v2 — follow-on
+  - ESTREAMLY-2708   # Chat HTTP consolidation — shipped in 2.1.0
+  - ESTREAMLY-2791   # Shoppable stories widget — speculative / separate track
+  - ESTREAMLY-2808   # Safari URL-bar + handle — superseded by 2809 in 2.1.1 patch
 
-sql: []
+sql:
+  - StreamifyWeb/tools/sql/video_channel_featured_product.sql
+  - StreamifyWeb/tools/sql/support_case.sql
+# 2806 adds Video_Channel.Featured_Product_Id. 2812 adds SupportCase + SupportCaseMessage.
+# Re-verify after 2716 / onboarding land.
 
 qa:
   checklist: docs/qa/2.2.0-local-rc-checklist.html
+  environment: https://www.estreamlyqa.com
   doc: docs/ops/merchant-onboarding-runbook.md
-
-notes:
-  - Hold cutting release/2.2.0 until 2.1.0 is in production.
-  - Chat HTTP consolidation (ESTREAMLY-2708) shipped in 2.1.0 — not a 2.2.0 deliverable.
-  - Onboarding ops: docs under docs/ops/; ingress templates in estreamly-aws-eks/templates/; tools/new-merchant-ingress.ps1.
-  - Shopify MVP: feature/DEVELOPMEN-2716-merchant-onboarding-ai (rebase onto master before staging).
-  - Rule-based agent only in 2716; Bedrock is ESTREAMLY-2790.
-  - Re-verify sql: after 2716 rebase — add StreamifyWeb/tools/sql/*.sql if EF maps new tables.
-  - EKS Banditos shortname host + QA ingress are gitops (estreamly-aws-eks), not Core/Web release branches.
+  notes:
+    - 2026-08-11: 2.1.0 released to prod; unlock cutting releases/2.2.0
+    - 2026-08-11: Locked HD (2803) + Video SEO v1 (2562/2563/2564/2565/2567) into 2.2.0 included
+    - 2026-08-11: ESTREAMLY-2802 on QA — Core staging db5f5ca6, Web staging 73da9006; appVersion 2.1.0-qa.20260811b
+    - 2026-08-12: ESTREAMLY-2802 prod hotfix PRs — Core #1969 → release-aws, Web #1364 → release (variable-PID embed + email-thumbnail; no SQL)
+    - 2026-08-13: ESTREAMLY-2802 admin Template-mode email preview (product picker + preview-only sample copy) merged to Core staging a673285f — no SQL; requires products with External_Product_Id + tagged video
+    - Staging Core has 2803 HD (ideal 1280×720); 2.1.0 prod stayed 640×360 — 2.2.0 promotes HD
+    - Video SEO v1 code present on staging, releases/2.1.0, release-aws, and release (not on master)
+    - Video SEO deferred: 2566 publish-hook sitemap regen, 2568 merchant checklist, Angular Universal
+    - Verify SEO: docs/testing/ESTREAMLY-2563-video-seo-ssr-verify.md; QA sitemap API 200
+    - Local stale tips: recreate releases/2.2.0 from agreed base when cutting RC
+    - ESTREAMLY-2802 merchant guide: docs/ops/email-embed-dynamic-product.md
+    - 2026-08-11: ESTREAMLY-2806 shoppable carousel v2 added to planned included + SQL script
+    - 2026-08-11: ESTREAMLY-2811/2812/2813/2814 Support Ops planned for 2.2.0; Phase 1 SQL support_case.sql
+    - 2026-08-11: Combined Core prod patch 2807+2809 on feature/ESTREAMLY-2807-2809-prod-patch (see docs/releases/2.1.1.yaml); 2808 superseded by 2809
+    - 2026-08-11: ESTREAMLY-2808 Safari URL-bar + follow handle UI — superseded; use 2809
